@@ -440,19 +440,19 @@
     "format": "scenario",
     "difficulty": "advanced",
     "topic": "zero_rating",
-    "scenario": "A UAE marketing consultancy prepares a one-off research report for a company with no place of establishment or fixed establishment in the UAE. The client's project lead is in the UAE throughout the two weeks the report is prepared and delivered.",
+    "scenario": "A UAE marketing consultancy prepares a one-off research report for a company established in Singapore. The client has no place of residence in the UAE or in any other GCC country. Its project lead comes to the UAE for the two weeks the report is prepared and delivered, to work on it with the consultancy. Nobody from the client has otherwise been in the UAE in the past year.",
     "prompt": "Under Article 31 of the VAT Executive Regulation, is this supply of services zero-rated?",
     "options": [
-      "Yes, zero-rating applies because the recipient has no place of establishment or fixed establishment anywhere in the UAE, and that alone satisfies Article 31",
+      "Yes, zero-rating applies because the recipient has no place of residence in the UAE, and that alone satisfies Article 31",
       "No, because zero-rating under Article 31 never applies to services, only to exports of goods",
-      "Yes, because the recipient's physical presence during performance is irrelevant as long as the underlying contract was signed while the recipient was outside the UAE",
-      "No, because Article 31 requires both that the recipient has no place of residence in the UAE and that the recipient is outside the UAE when the services are performed; the recipient's continuous presence here throughout performance fails the second condition even though the first is met"
+      "Yes, because the visit lasts less than 30 days, and any presence shorter than that is ignored",
+      "No, because the recipient must also be outside the UAE when the services are performed, and a short visit only counts as being outside if it isn't effectively connected with the supply; this visit is connected with it"
     ],
     "answerIndex": 3,
     "explanation": {
-      "what": "An export of services is zero-rated only if the recipient has no place of residence in the UAE and is outside the UAE when the services are performed.",
-      "why": "The client isn't resident here, but its project lead is present the whole time the report is prepared, so the second condition fails. Services can be zero-rated, and where the contract was signed is not the test.",
-      "reference": "VAT Executive Regulation (Cabinet Decision No. 52 of 2017), Article 31"
+      "what": "An export of services is zero-rated only if the recipient has no UAE place of residence and is outside the UAE when the services are performed. A short visit counts as outside only if it isn't effectively connected with the supply.",
+      "why": "The client isn't resident here, so the first condition is met. But its project lead is in the UAE to work on this very report, so the presence is effectively connected with the supply, even though it lasts under 30 days. The client isn't treated as outside the UAE, and the consultancy charges 5%. Services can be zero-rated, and the length of the visit alone isn't the test.",
+      "reference": "VAT Executive Regulation (Cabinet Decision No. 52 of 2017, as amended), Article 31(1) and 31(2)"
     },
     "meta": {
       "appliesFrom": "2018-01-01",
@@ -460,8 +460,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "passdrill:tax-uae-tax-047",
-      "reviewNotes": "Date-sensitive: as I understand it Article 31 was amended by Cabinet Decision No. 100 of 2024 (effective 15 Nov 2024), including how the 'outside the State' condition applies to business recipients and their representatives. Confirm the answer under the current text. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): The answer (No) is the best option, but its reasoning is incomplete. Exec Reg Art 31(2) treats a person as 'outside the State' if present for under 30 days and the presence is not effectively connected with the supply. A two-week stay is under 30 days, so the result turns entirely on 'effectively connected' (likely yes, since the project lead is here for the whole project), not on the bare fact of presence. Whether an employee's presence counts as the legal-person recipient's presence also needs guidance. Art 31(1)(a)(1) actually requires no place of residence in any GCC Implementing State, while the scenario only rules out a UAE establishment. Consider adding the 30-day / effectively-connected point to the scenario or explanation. Source: Exec Reg Art 31(1)(a), 31(2) (as amended by CD 46/2020), 31(3) (CD 100/2024)",
-      "hold": "Explanation misses Exec. Reg. Art. 31(2) (\"effectively connected\" presence test); GCC residence condition not covered."
+      "reviewNotes": "Date-sensitive: as I understand it Article 31 was amended by Cabinet Decision No. 100 of 2024 (effective 15 Nov 2024), including how the 'outside the State' condition applies to business recipients and their representatives. Confirm the answer under the current text. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): The answer (No) is the best option, but its reasoning is incomplete. Exec Reg Art 31(2) treats a person as 'outside the State' if present for under 30 days and the presence is not effectively connected with the supply. A two-week stay is under 30 days, so the result turns entirely on 'effectively connected' (likely yes, since the project lead is here for the whole project), not on the bare fact of presence. Whether an employee's presence counts as the legal-person recipient's presence also needs guidance. Art 31(1)(a)(1) actually requires no place of residence in any GCC Implementing State, while the scenario only rules out a UAE establishment. Consider adding the 30-day / effectively-connected point to the scenario or explanation. Source: Exec Reg Art 31(1)(a), 31(2) (as amended by CD 46/2020), 31(3) (CD 100/2024) | PROPOSED FIX (7 Dec 2026): The scenario now covers GCC residence and says why the project lead is here. The answer and explanation now turn on the 'effectively connected' test in Art. 31(2). Option C replaced with the 'under 30 days' trap. Answer unchanged (D). Confirm Art. 31(2) as amended (30 days, effectively connected), and that an employee's presence counts as the company's presence. Before the fix: The scenario said the client had 'no place of establishment or fixed establishment in the UAE' and that its project lead 'is in the UAE throughout the two weeks'. Option C read 'Yes, because the recipient's physical presence during performance is irrelevant as long as the underlying contract was signed while the recipient was outside the UAE'. Option D rested on continuous presence alone. Problem it answers: Explanation misses Exec. Reg. Art. 31(2) (\"effectively connected\" presence test); GCC residence condition not covered.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. The scenario now covers GCC residence and says why the project lead is here. The answer and explanation now turn on the 'effectively connected' test in Art. 31(2). Option C replaced with the 'under 30 days' trap. Answer unchanged (D). Approve if you agree, or edit the yellow cells."
     }
   }
 ]

@@ -644,19 +644,19 @@
     "format": "scenario",
     "difficulty": "advanced",
     "topic": "basics",
-    "scenario": "A UAE-resident company prepares accrual-basis financial statements and has made a valid, irrevocable election to use the realisation basis. In a tax period, an investment property it holds on capital account rises in fair value by AED 300,000 (not sold), and a trade receivable on revenue account is revalued up by AED 50,000 (no cash received).",
-    "prompt": "Under Article 20 of Federal Decree-Law No. 47 of 2022, how are these two unrealised gains treated after the election?",
+    "scenario": "A UAE-resident company prepares accrual-basis financial statements. It has made a valid, irrevocable election to use the realisation basis for assets and liabilities held on capital account only, the second of the two elections the law offers. In a tax period, an investment property it holds on capital account rises in fair value by AED 300,000 (not sold), and a trade receivable on revenue account is revalued up by AED 50,000 (no cash received).",
+    "prompt": "Under Article 20(3) of Federal Decree-Law No. 47 of 2022, how are these two unrealised gains treated after the election?",
     "options": [
-      "Both amounts are excluded from taxable income until actually realised, because the realisation basis election applies uniformly to all unrealised gains regardless of how the underlying asset is classified",
+      "Both amounts are excluded from taxable income until actually realised, because any realisation basis election applies to all unrealised gains regardless of how the underlying asset is classified",
       "Both amounts remain currently taxable in full, because the realisation basis election only defers the recognition of unrealised losses, never unrealised gains",
-      "The AED 300,000 property gain remains currently taxable while the AED 50,000 receivable gain is deferred until realised, the opposite of how the election actually applies to each account",
-      "The AED 300,000 property gain is excluded from taxable income until realised, but the AED 50,000 receivable gain continues to be included in taxable income on a current basis, because the election only applies to assets and liabilities held on capital account"
+      "The AED 300,000 property gain remains currently taxable while the AED 50,000 receivable gain is deferred until realised, because the election the company made covers revenue account items only",
+      "The AED 300,000 property gain is excluded from taxable income until realised, but the AED 50,000 receivable gain continues to be included in taxable income on a current basis, because the election the company made covers only assets and liabilities held on capital account"
     ],
     "answerIndex": 3,
     "explanation": {
-      "what": "The realisation basis election defers unrealised gains and losses only on assets and liabilities held on capital account. Items on revenue account stay taxable as they arise.",
-      "why": "The investment property is on capital account, so its AED 300,000 gain waits until it is realised. The receivable is on revenue account, so its AED 50,000 gain is taxed now. The election covers gains as well as losses, but it doesn't apply to everything.",
-      "reference": "Federal Decree-Law No. 47 of 2022, Article 20; Corporate Tax Guide on Determination of Taxable Income (CTGDTI1)"
+      "what": "Article 20(3) offers two realisation basis elections: one for all assets and liabilities under fair value or impairment accounting, and one for capital account items only. Under the second, revenue account items stay taxable as they arise.",
+      "why": "The company chose the capital account election. The investment property is on capital account, so its AED 300,000 gain waits until it is realised. The receivable is on revenue account, so its AED 50,000 gain is taxed now. The election covers gains as well as losses.",
+      "reference": "Federal Decree-Law No. 47 of 2022, Article 20(3); Ministerial Decision No. 134 of 2023; Corporate Tax Guide on Determination of Taxable Income (CTGDTI1)"
     },
     "meta": {
       "appliesFrom": "2023-06-01",
@@ -664,8 +664,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "passdrill:tax-uae-tax-035",
-      "reviewNotes": "PassDrill cited Article 20(1); as I understand it the realisation basis election is in Article 20(3). The prompt now says 'Article 20'; confirm the paragraph. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, low confidence, chose option 4): AMBIGUOUS: two answers can be defended. Art 20(3) offers TWO realisation-basis elections: (a) all assets/liabilities subject to fair value or impairment accounting, or (b) only capital-account items, with revenue-account unrealised gains still taxed. Under election (a), BOTH gains are deferred (option 0). Under election (b), option 3 applies. The scenario only says 'the realisation basis', so it must state which election was made, e.g. 'elected under Article 20(3)(b) for capital-account items'. Option 3's reasoning ('the election only applies to... capital account') is also false as a general statement. Source: Art 20(3)-(4) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 134/2023",
-      "hold": "Two defensible answers: Article 20(3) has two realisation elections; the scenario must say which was made."
+      "reviewNotes": "PassDrill cited Article 20(1); as I understand it the realisation basis election is in Article 20(3). The prompt now says 'Article 20'; confirm the paragraph. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, low confidence, chose option 4): AMBIGUOUS: two answers can be defended. Art 20(3) offers TWO realisation-basis elections: (a) all assets/liabilities subject to fair value or impairment accounting, or (b) only capital-account items, with revenue-account unrealised gains still taxed. Under election (a), BOTH gains are deferred (option 0). Under election (b), option 3 applies. The scenario only says 'the realisation basis', so it must state which election was made, e.g. 'elected under Article 20(3)(b) for capital-account items'. Option 3's reasoning ('the election only applies to... capital account') is also false as a general statement. Source: Art 20(3)-(4) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 134/2023 | PROPOSED FIX (7 Dec 2026): The scenario now says which of the two Article 20(3) elections was made (capital account items only), so only D can be right. Options A, C and D reworded to match. Answer unchanged (D). Confirm the wording of the two elections in Article 20(3)(a) and (b). Before the fix: The scenario only said 'a valid, irrevocable election to use the realisation basis'. Option D ended 'because the election only applies to assets and liabilities held on capital account', which isn't true of the wider election. Problem it answers: Two defensible answers: Article 20(3) has two realisation elections; the scenario must say which was made.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. The scenario now says which of the two Article 20(3) elections was made (capital account items only), so only D can be right. Options A, C and D reworded to match. Answer unchanged (D). Approve if you agree, or edit the yellow cells."
     }
   },
   {

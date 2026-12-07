@@ -580,18 +580,18 @@
     "format": "scenario",
     "difficulty": "intermediate",
     "topic": "date_of_supply",
-    "scenario": "Bluewave Pool Services LLC sells and installs a pool heater for a villa owner. It delivers the heater on 3 March and finishes installing it on 18 March. It issues the tax invoice on 25 March and is paid on 10 April.",
+    "scenario": "Bluewave Pool Services LLC sells and installs a pool heater for a villa owner. The contract is signed on 3 March. Bluewave's team delivers the heater and finishes installing it on 18 March. It issues the tax invoice on 25 March and is paid on 10 April.",
     "prompt": "What is the date of supply?",
     "options": [
-      "3 March, when the heater is delivered",
+      "3 March, when the contract is signed",
       "25 March, when the tax invoice is issued",
-      "18 March, when the installation is finished",
+      "18 March, when the heater is delivered and installed",
       "10 April, when payment is received"
     ],
     "answerIndex": 2,
     "explanation": {
       "what": "For goods supplied with installation, the date of supply is when the installation is completed, unless a tax invoice is issued or payment is received earlier.",
-      "why": "Installation finished on 18 March, before the invoice (25 March) and the payment (10 April). Delivery on 3 March doesn't count on its own, because the supply includes installing the heater.",
+      "why": "Delivery and installation both finished on 18 March, before the invoice (25 March) and the payment (10 April). Signing the contract doesn't fix the date of supply.",
       "reference": "Federal Decree-Law No. 8 of 2017, Article 25"
     },
     "meta": {
@@ -600,8 +600,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:vat-batch-04",
-      "reviewNotes": "Medium-high confidence: confirm the Art. 25 rule for goods supplied with assembly or installation. | VERIFIER (blind check, medium confidence, chose option 3): Literal wording risk: Art 25 says date of supply is the EARLIEST of listed dates, and Art 25(1) (transfer under supplier's supervision, 3 March) is earlier than Art 25(3) (installation completed, 18 March). FTA practice/guides treat completion of installation as the tax point for installed goods, so 18 March is the intended/accepted answer, but option A is arguable on a literal reading. Suggest rewording (e.g. delivery and installation same day, or ask only about installation-vs-invoice-vs-payment). Source: FDL 8/2017 (FTA consolidated text) Art 25(1),(3),(7)",
-      "hold": "Legal ambiguity: Decree-Law Art 25 takes the earliest of the listed dates, and delivery under the supplier's supervision (3 March) comes before installation is finished (18 March). The accepted view is the completion date, but a literal reading supports the earlier one. Reviewer to decide or reword."
+      "reviewNotes": "Medium-high confidence: confirm the Art. 25 rule for goods supplied with assembly or installation. | VERIFIER (blind check, medium confidence, chose option 3): Literal wording risk: Art 25 says date of supply is the EARLIEST of listed dates, and Art 25(1) (transfer under supplier's supervision, 3 March) is earlier than Art 25(3) (installation completed, 18 March). FTA practice/guides treat completion of installation as the tax point for installed goods, so 18 March is the intended/accepted answer, but option A is arguable on a literal reading. Suggest rewording (e.g. delivery and installation same day, or ask only about installation-vs-invoice-vs-payment). Source: FDL 8/2017 (FTA consolidated text) Art 25(1),(3),(7) | PROPOSED FIX (7 Dec 2026): Delivery and installation now happen on the same day (18 March), so the literal and the accepted readings of Article 25 give the same answer. 3 March is now the contract date. Answer unchanged (C). Confirm that signing a contract isn't a date of supply event under Article 25. Before the fix: The heater was delivered on 3 March and installed by 18 March. Option A read '3 March, when the heater is delivered' and option C '18 March, when the installation is finished'. Problem it answers: Legal ambiguity: Decree-Law Art 25 takes the earliest of the listed dates, and delivery under the supplier's supervision (3 March) comes before installation is finished (18 March). The accepted view is the completion date, but a literal reading supports the earlier one. Reviewer to decide or reword.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. Delivery and installation now happen on the same day (18 March), so the literal and the accepted readings of Article 25 give the same answer. 3 March is now the contract date. Answer unchanged (C). Approve if you agree, or edit the yellow cells."
     }
   },
   {

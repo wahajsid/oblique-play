@@ -564,19 +564,19 @@
     "format": "scenario",
     "difficulty": "advanced",
     "topic": "exempt_income",
-    "scenario": "Palmfield Holdings LLC borrows AED 10 million from a bank to buy shares in Palmfield Office Supplies LLC, a UAE-resident company. Its only income from the shares will be dividends from that company. The interest for 2025 is AED 600,000.",
+    "scenario": "Palmfield Holdings LLC borrows AED 10 million from a bank to buy shares in Palmfield Office Supplies LLC, a UAE-resident company. Its only income from the shares will be dividends from that company. The interest for 2025 is AED 600,000. It has no other interest cost and no interest income.",
     "prompt": "How much of the AED 600,000 interest can Palmfield Holdings deduct for 2025?",
     "options": [
-      "All AED 600,000, because interest on bank loans is deductible",
+      "All AED 600,000, because the exempt-income rule doesn't block interest",
       "AED 180,000, which is 30% of the interest",
       "AED 300,000, half of the interest",
       "Nothing, because the cost is incurred to earn exempt income"
     ],
-    "answerIndex": 3,
+    "answerIndex": 0,
     "explanation": {
-      "what": "Expenditure incurred to earn exempt income isn't deductible. Dividends from UAE-resident companies are exempt income.",
-      "why": "The loan pays for shares whose only return is UAE dividends, which are exempt. So the interest relates entirely to exempt income and none of it is deductible. The interest limitation rule only matters for interest that would otherwise be deductible.",
-      "reference": "Federal Decree-Law No. 47 of 2022, Articles 22 and 28"
+      "what": "Costs of earning exempt income normally aren't deductible, but interest is carved out of that rule. It stays deductible, subject to the interest limitation rules.",
+      "why": "Dividends from a UAE-resident company are exempt, but Article 29 lets interest be deducted despite the exempt-income rule. The lender is a bank, so the rule for Related Party loans doesn't apply. Net interest of AED 600,000 is below AED 12 million, so the 30% of EBITDA cap doesn't apply either. All AED 600,000 is deductible.",
+      "reference": "Federal Decree-Law No. 47 of 2022, Articles 22(1), 28(2)(b), 29, 30 and 31; Ministerial Decision No. 126 of 2023 (AED 12 million threshold)"
     },
     "meta": {
       "appliesFrom": "2023-06-01",
@@ -584,8 +584,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:ct-batch-01",
-      "reviewNotes": "VERIFIER (blind check, 20 Oct 2026, high confidence, chose option 1): SERIOUS: the likely intended answer (index 3, 'Nothing, because the cost is incurred to earn exempt income') is WRONG. Art 29 provides that interest is deductible 'notwithstanding paragraph (b) of Clause 2 of Article 28' (the exempt-income disallowance). The FTA Interest Deduction Limitation guide s.4.2.3 states that a company borrowing to invest in a venture generating exempt dividends 'would be entitled to deduct the Interest expenditure', subject to the GIDLR/SIDLR. Here it's a bank loan (SIDLR n/a) and NIE of AED 600,000 is below the AED 12m de minimis, so all AED 600,000 is deductible (option 0). Option 0's stated reason ('because interest on bank loans is deductible') is too simplistic. Rewrite option 0 to cite Art 29 and the de minimis, or rewrite the question. Source: Art 28(2)(b), Art 29, Art 30 FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); FTA Interest Deduction Limitation guide s.4.2.3 https://tax.gov.ae/Datafolder/Files/Guides/CT/Interest-Deduction-guide.pdf; FTA Exempt Income guide CTGEXI1 ('Interest paid in relation to Exempt Income... is prima facie deductible')",
-      "hold": "Verifier disagrees with the answer key: Article 29 may make this interest deductible (subject to interest limitation) despite the exempt-income rule."
+      "reviewNotes": "VERIFIER (blind check, 20 Oct 2026, high confidence, chose option 1): SERIOUS: the likely intended answer (index 3, 'Nothing, because the cost is incurred to earn exempt income') is WRONG. Art 29 provides that interest is deductible 'notwithstanding paragraph (b) of Clause 2 of Article 28' (the exempt-income disallowance). The FTA Interest Deduction Limitation guide s.4.2.3 states that a company borrowing to invest in a venture generating exempt dividends 'would be entitled to deduct the Interest expenditure', subject to the GIDLR/SIDLR. Here it's a bank loan (SIDLR n/a) and NIE of AED 600,000 is below the AED 12m de minimis, so all AED 600,000 is deductible (option 0). Option 0's stated reason ('because interest on bank loans is deductible') is too simplistic. Rewrite option 0 to cite Art 29 and the de minimis, or rewrite the question. Source: Art 28(2)(b), Art 29, Art 30 FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); FTA Interest Deduction Limitation guide s.4.2.3 https://tax.gov.ae/Datafolder/Files/Guides/CT/Interest-Deduction-guide.pdf; FTA Exempt Income guide CTGEXI1 ('Interest paid in relation to Exempt Income... is prima facie deductible') | PROPOSED FIX (7 Dec 2026): Answer changed from D (nothing) to A (all AED 600,000), following Article 29. Option A reworded, and the scenario now says there is no other interest. Confirm the Article 29 reading. This now covers the same rule as ct-b5-044 (true or false), so you may prefer to keep only one of the two. Before the fix: Answer D. Option A read 'All AED 600,000, because interest on bank loans is deductible'. The explanation said none of the interest was deductible because it related to exempt income. Problem it answers: Verifier disagrees with the answer key: Article 29 may make this interest deductible (subject to interest limitation) despite the exempt-income rule.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. Answer changed from D (nothing) to A (all AED 600,000), following Article 29. Option A reworded, and the scenario now says there is no other interest. Approve if you agree, or edit the yellow cells."
     }
   },
   {

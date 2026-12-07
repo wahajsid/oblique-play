@@ -504,18 +504,18 @@
     "format": "mcq",
     "difficulty": "intermediate",
     "topic": "registration",
-    "prompt": "A VAT-registered business's taxable supplies over the last 12 months have fallen to AED 150,000, and it doesn't expect them to rise. What does the law require?",
+    "prompt": "A business has been VAT registered for four years. Over the last 12 months its taxable supplies were AED 150,000 and its taxable expenses AED 90,000. It doesn't expect either to pass AED 187,500 in the next 30 days. What does the law require?",
     "options": [
       "Nothing: once registered, a business stays registered for at least five years",
       "It may choose to stay registered, because its supplies are above zero",
       "It must deregister only if its supplies fall below AED 100,000",
-      "It must apply to deregister, because its supplies are below the AED 187,500 voluntary threshold"
+      "It must apply to deregister, because it is below the AED 187,500 voluntary threshold"
     ],
     "answerIndex": 3,
     "explanation": {
-      "what": "A registrant must apply to deregister if it stops making taxable supplies, or if its taxable supplies over 12 months fall below the AED 187,500 voluntary registration threshold.",
-      "why": "AED 150,000 is below AED 187,500, so deregistration is required, not optional. If its supplies were between AED 187,500 and AED 375,000, it could apply to deregister but wouldn't have to.",
-      "reference": "VAT Decree-Law (Federal Decree-Law No. 8 of 2017), Article 21 (deregistration)"
+      "what": "A registrant must apply to deregister if it stops making taxable supplies, or if its taxable supplies over 12 months fall below the AED 187,500 voluntary threshold and it no longer qualifies for voluntary registration.",
+      "why": "Supplies of AED 150,000 are below AED 187,500. Its taxable expenses are also below that figure, and neither is expected to pass it in the next 30 days, so it can't stay registered voluntarily. It must apply to deregister within 20 business days. If its supplies were between AED 187,500 and AED 375,000, it could apply to deregister but wouldn't have to.",
+      "reference": "Federal Decree-Law No. 8 of 2017, Articles 17, 21, 22 and 23; VAT Executive Regulation (Cabinet Decision No. 52 of 2017, as amended), Article 14"
     },
     "meta": {
       "appliesFrom": "2018-01-01",
@@ -523,8 +523,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:vat-batch-01",
-      "reviewNotes": "Please confirm Art. 21 (and any amendment) on the mandatory deregistration test. The item deliberately doesn't state the application deadline. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): Possible missing fact: Decree-Law Art 21(1)(b) (as amended by DL 18/2022) requires deregistration only if supplies fall below the voluntary threshold AND the registrant does not meet Art 17(2) (expected supplies or taxable expenses over the next 30 days above AED 187,500). Exec Reg Art 14(2)(b) also looks at taxable expenses over the past 12 months. The question addresses only supplies. Art 23 also stops a voluntary registrant deregistering within 12 months of registration. Consider stating that expenses are also low. Source: Decree-Law Arts 17, 21(1)(b), 23; Exec Reg Art 14(1)-(2)",
-      "hold": "Missing facts: deregistration also depends on taxable expenses, and voluntary registrants cannot deregister in their first 12 months."
+      "reviewNotes": "Please confirm Art. 21 (and any amendment) on the mandatory deregistration test. The item deliberately doesn't state the application deadline. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): Possible missing fact: Decree-Law Art 21(1)(b) (as amended by DL 18/2022) requires deregistration only if supplies fall below the voluntary threshold AND the registrant does not meet Art 17(2) (expected supplies or taxable expenses over the next 30 days above AED 187,500). Exec Reg Art 14(2)(b) also looks at taxable expenses over the past 12 months. The question addresses only supplies. Art 23 also stops a voluntary registrant deregistering within 12 months of registration. Consider stating that expenses are also low. Source: Decree-Law Arts 17, 21(1)(b), 23; Exec Reg Art 14(1)-(2) | PROPOSED FIX (7 Dec 2026): The question now gives the missing facts: registered for four years, taxable expenses also below the threshold, and nothing expected to pass it in the next 30 days. Answer unchanged (D). Confirm the test in Decree-Law Art. 21 with Art. 17(2), and Exec. Reg. Art. 14, including the 20 business days. Before the fix: The question read: 'A VAT-registered business's taxable supplies over the last 12 months have fallen to AED 150,000, and it doesn't expect them to rise. What does the law require?' Option D ended 'because its supplies are below the AED 187,500 voluntary threshold'. Problem it answers: Missing facts: deregistration also depends on taxable expenses, and voluntary registrants cannot deregister in their first 12 months.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. The question now gives the missing facts: registered for four years, taxable expenses also below the threshold, and nothing expected to pass it in the next 30 days. Answer unchanged (D). Approve if you agree, or edit the yellow cells."
     }
   },
   {
@@ -561,7 +561,7 @@
     "format": "spot_issue",
     "difficulty": "intermediate",
     "topic": "tax_invoices",
-    "scenario": "Extract from a tax credit note issued by Palmfield Office Supplies LLC",
+    "scenario": "Extract from a tax credit note issued by Palmfield Office Supplies LLC. The original tax invoice, POS-78105, was for AED 4,410.00 before VAT. The customer later earned a 10% volume rebate.",
     "prompt": "Which line contains the error?",
     "options": [
       "Original tax invoice: POS-78105",
@@ -572,7 +572,7 @@
     "answerIndex": 3,
     "explanation": {
       "what": "The VAT on a tax credit note is 5% of the reduction in the value before VAT. The 5/105 fraction is only for amounts that already include VAT.",
-      "why": "The reduction of AED 441.00 is before VAT, so the VAT reduced is 5% of AED 441.00 = AED 22.05. The credit note shows AED 21.00, which is AED 441.00 × 5/105: the formula for an amount that already includes VAT.",
+      "why": "The rebate is 10% of AED 4,410.00 = AED 441.00 before VAT, so that line is right. The VAT reduced is 5% of AED 441.00 = AED 22.05. The credit note shows AED 21.00, which is AED 441.00 × 5/105: the formula for an amount that already includes VAT.",
       "reference": "VAT Decree-Law (Federal Decree-Law No. 8 of 2017), Article 62 (tax credit notes); VAT Executive Regulation, Article 60"
     },
     "meta": {
@@ -581,8 +581,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:vat-batch-01",
-      "reviewNotes": "Arithmetic checked twice: 441.00 × 0.05 = 22.05; 441.00 × 5/105 = 21.00. Please confirm the article numbers for tax credit notes. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): Lines 2 and 3 contradict each other: 5% of AED 441 is AED 22.05, and AED 21 is 441x5/105, so VAT was wrongly extracted from a VAT-exclusive figure. Without the original invoice value, the inconsistency could equally sit in line 2 (e.g. if the true net reduction were AED 420). Line 3 is the natural pick because line 2 is explicitly 'before VAT', but consider giving the original invoice value so only one line can be wrong. Source: Exec Reg Art 60; arithmetic 441x0.05 = 22.05 and 441x5/105 = 21.00",
-      "hold": "Two lines could be the error unless the invoice value is given."
+      "reviewNotes": "Arithmetic checked twice: 441.00 × 0.05 = 22.05; 441.00 × 5/105 = 21.00. Please confirm the article numbers for tax credit notes. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 4): Lines 2 and 3 contradict each other: 5% of AED 441 is AED 22.05, and AED 21 is 441x5/105, so VAT was wrongly extracted from a VAT-exclusive figure. Without the original invoice value, the inconsistency could equally sit in line 2 (e.g. if the true net reduction were AED 420). Line 3 is the natural pick because line 2 is explicitly 'before VAT', but consider giving the original invoice value so only one line can be wrong. Source: Exec Reg Art 60; arithmetic 441x0.05 = 22.05 and 441x5/105 = 21.00 | PROPOSED FIX (7 Dec 2026): The scenario now gives the original invoice value (AED 4,410.00 before VAT) and the 10% rebate, so the AED 441.00 line is provably right and only the VAT line can be wrong. Answer unchanged (D). Arithmetic checked twice: 4,410.00 × 10% = 441.00; 441.00 × 5% = 22.05; 441.00 × 5/105 = 21.00. Confirm the article numbers. Before the fix: The scenario read only 'Extract from a tax credit note issued by Palmfield Office Supplies LLC'. Problem it answers: Two lines could be the error unless the invoice value is given.",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. The scenario now gives the original invoice value (AED 4,410.00 before VAT) and the 10% rebate, so the AED 441.00 line is provably right and only the VAT line can be wrong. Answer unchanged (D). Approve if you agree, or edit the yellow cells."
     }
   },
   {
@@ -619,8 +619,8 @@
     "format": "scenario",
     "difficulty": "advanced",
     "topic": "input_tax",
-    "scenario": "Last year Palm Grove Properties LLC made these supplies: AED 2,600,000 of commercial rent (5%), AED 1,000,000 of first sales of new flats within three years of completion (0%), and AED 2,400,000 of rent on flats let before (exempt). The VAT on its shared overheads, used for all its activities, was AED 25,000.",
-    "prompt": "Using the standard method, how much of the AED 25,000 can Palm Grove recover?",
+    "scenario": "Last year Palm Grove Properties LLC made these supplies: AED 2,600,000 of commercial rent (5%), AED 1,000,000 of first sales of new flats within three years of completion (0%), and AED 2,400,000 of rent on flats let before (exempt). The VAT on its shared overheads, used for all its activities, was AED 25,000. The tax authority has approved an outputs-based special method for Palm Grove: taxable supplies as a share of total supplies.",
+    "prompt": "Using that approved method, how much of the AED 25,000 can Palm Grove recover?",
     "options": [
       "AED 25,000",
       "AED 10,833.33",
@@ -629,9 +629,9 @@
     ],
     "answerIndex": 2,
     "explanation": {
-      "what": "VAT on overheads used for both taxable and exempt supplies is shared out. Under the standard method, the recoverable share is taxable supplies, including zero-rated ones, divided by total supplies.",
+      "what": "VAT on overheads used for both taxable and exempt supplies is shared out. Under an outputs-based method, the recoverable share is taxable supplies, including zero-rated ones, divided by total supplies.",
       "why": "Taxable supplies are AED 2,600,000 + AED 1,000,000 = AED 3,600,000, out of total supplies of AED 6,000,000. That is 60%, and 60% of AED 25,000 is AED 15,000. Leaving out the zero-rated flat sales would give AED 10,833.33, which is wrong because zero-rated supplies carry the right to recover.",
-      "reference": "VAT Decree-Law (Federal Decree-Law No. 8 of 2017), Article 55; VAT Executive Regulation, Article 55 (input tax apportionment)"
+      "reference": "Federal Decree-Law No. 8 of 2017, Article 55; VAT Executive Regulation (Cabinet Decision No. 52 of 2017, as amended), Article 55 (input tax apportionment and special methods)"
     },
     "meta": {
       "appliesFrom": "2018-01-01",
@@ -639,8 +639,8 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:vat-batch-01",
-      "reviewNotes": "Arithmetic checked twice: 3.6m / 6.0m = 60%, 25,000 × 0.6 = 15,000; distractors 25,000 × 2.6/6 = 10,833.33 and 25,000 × 2.4/6 = 10,000. Please confirm the standard-method formula and any rounding of the recovery percentage in Exec. Reg. Art. 55 (60% is unaffected by rounding to a whole percent). | VERIFIER (blind check, 20 Oct 2026, low confidence, chose option 3): OUTDATED PREMISE. As of Oct 2026 the UAE 'standard method' (Exec Reg Art 55(7), in force until the first tax year starting after 1 Oct 2027) is input-tax-based: recoverable input tax as a percentage of total input tax, not supply values. With only supply values given, the current standard method cannot be applied. AED 15,000 is right only under a supply-value (outputs) ratio: 3.6m/6.0m = 60%, x 25,000 = 15,000 (check: 25,000 - 25,000x2.4/6 = 15,000). That is the new standard method under CD 149/2026 from tax years starting after 1 Oct 2027, or an FTA-approved special method. Re-word (e.g. 'using a turnover-based method', or set it under the post-2027 rules) or give input-tax figures. Source: Exec Reg Art 55(6)-(7) and footnotes 38-39 (CD 149/2026 amendments effective from the first tax year commencing after 1 Oct 2027), tax.gov.ae consolidated ER Sep 2026; Deloitte/PwC summaries of CD 149/2026",
-      "hold": "May be out of date: the standard apportionment method was reportedly changed by Cabinet Decision No. 149 of 2026 (from 1 Oct 2026)."
+      "reviewNotes": "Arithmetic checked twice: 3.6m / 6.0m = 60%, 25,000 × 0.6 = 15,000; distractors 25,000 × 2.6/6 = 10,833.33 and 25,000 × 2.4/6 = 10,000. Please confirm the standard-method formula and any rounding of the recovery percentage in Exec. Reg. Art. 55 (60% is unaffected by rounding to a whole percent). | VERIFIER (blind check, 20 Oct 2026, low confidence, chose option 3): OUTDATED PREMISE. As of Oct 2026 the UAE 'standard method' (Exec Reg Art 55(7), in force until the first tax year starting after 1 Oct 2027) is input-tax-based: recoverable input tax as a percentage of total input tax, not supply values. With only supply values given, the current standard method cannot be applied. AED 15,000 is right only under a supply-value (outputs) ratio: 3.6m/6.0m = 60%, x 25,000 = 15,000 (check: 25,000 - 25,000x2.4/6 = 15,000). That is the new standard method under CD 149/2026 from tax years starting after 1 Oct 2027, or an FTA-approved special method. Re-word (e.g. 'using a turnover-based method', or set it under the post-2027 rules) or give input-tax figures. Source: Exec Reg Art 55(6)-(7) and footnotes 38-39 (CD 149/2026 amendments effective from the first tax year commencing after 1 Oct 2027), tax.gov.ae consolidated ER Sep 2026; Deloitte/PwC summaries of CD 149/2026 | PROPOSED FIX (7 Dec 2026): The question no longer calls this 'the standard method', which is based on input tax until the rules change. It now says the tax authority approved an outputs-based special method. Figures and answer unchanged (C, AED 15,000). Confirm which paragraph of Exec. Reg. Art. 55 covers special methods. Alternative: set the question under the new standard method in Cabinet Decision No. 149 of 2026 once its start date is certain. Before the fix: The question read 'Using the standard method, how much of the AED 25,000 can Palm Grove recover?' and the explanation said the standard method divides taxable supplies by total supplies. Problem it answers: May be out of date: the standard apportionment method was reportedly changed by Cabinet Decision No. 149 of 2026 (from 1 Oct 2026).",
+      "hold": "PROPOSED FIX applied on 7 Dec 2026, not yet reviewed. The question no longer calls this 'the standard method', which is based on input tax until the rules change. It now says the tax authority approved an outputs-based special method. Figures and answer unchanged (C, AED 15,000). Approve if you agree, or edit the yellow cells."
     }
   },
   {
