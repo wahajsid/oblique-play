@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isQuestionId } from "@/lib/quiz/content";
+import { clientIp } from "@/lib/rate-limit";
 import { getFullDocument } from "@/lib/review/content";
 import { authEnabled } from "@/lib/supabase/config";
 import { createAdminClient, getSignedInPlayer } from "@/lib/supabase/server";
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
   }
   if (!authEnabled) return NextResponse.json({ error: "Reporting isn't available right now." }, { status: 503 });
 
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "";
+  const ip = clientIp(request.headers);
   const ipHash = ip ? createHash("sha256").update(`${ip}:${process.env.SUPABASE_SECRET_KEY ?? ""}`).digest("hex").slice(0, 32) : null;
   const player = await getSignedInPlayer();
   const db = createAdminClient();

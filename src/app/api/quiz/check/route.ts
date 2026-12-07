@@ -11,7 +11,7 @@ import { getSignedInPlayer } from "@/lib/supabase/server";
 // The answer is only given once it has been stored against the signed-in
 // player's own attempt, so nobody can look answers up before answering.
 // The only exception is the five public sample questions.
-const STATUS = { signin: 401, locked: 403, attempt: 409 } as const;
+const STATUS = { signin: 401, locked: 403, attempt: 409, order: 409 } as const;
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;

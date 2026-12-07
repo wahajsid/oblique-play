@@ -12,7 +12,7 @@ type Props = {
   create: CreateLink | null;
   fallbackUrl: string;
   title?: string;
-  // The message, without the link, e.g. "I scored 17/20 on today's UAE VAT quiz. Can you beat me?"
+  // The message, without the link, e.g. "I scored 8/10 on today's UAE VAT quiz. Can you beat me?"
   message: string;
   subject: string;
   hasName: boolean;

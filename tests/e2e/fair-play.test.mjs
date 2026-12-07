@@ -19,6 +19,7 @@ const day = JSON.parse(readFileSync(`${Q}/schedule.json`, "utf8"))[0];
 const date = day.date;
 const sample = JSON.parse(readFileSync(`${Q}/sample.json`, "utf8"));
 const uuid = () => crypto.randomUUID();
+const N = day.ct.length; // questions in a round
 const post = (ctx, path, body) => ctx.request.post(`${base}${path}`, { data: body });
 
 async function code(to) {
@@ -54,7 +55,17 @@ let body = await r.json();
 ok(r.status() === 401 && !("answerIndex" in body) && !("explanation" in body), `anonymous answer check is refused (${r.status()}), nothing revealed`);
 let leaked = 0;
 for (const track of ["ct", "vat"]) for (const id of day[track]) { const x = await (await post(anon, "/api/quiz/check", { date, track, questionId: id, choice: 0, attemptId: uuid() })).json(); if ("answerIndex" in x) leaked++; }
-ok(leaked === 0, `the 40-question harvest now gets ${leaked} of 40 answers`);
+ok(leaked === 0, `harvesting the day's ${day.ct.length + day.vat.length} answers without an account gets ${leaked}`);
+
+// ---------- 1b. Nobody gets today's questions ahead of the clock
+const prompts = [...day.ct, ...day.vat].map((id) => qs.get(id).prompt);
+const seenIn = (html) => prompts.filter((t) => html.includes(t) || html.includes(JSON.stringify(t).slice(1, -1))).length;
+let html = await (await anon.request.get(`${base}/quiz/ct/${date}`)).text();
+ok(seenIn(html) === 0, `signed out, today's quiz page carries ${seenIn(html)} of its ${day.ct.length} questions`);
+html = await (await anon.request.get(`${base}/quiz/vat/${date}`)).text();
+ok(seenIn(html) === 0, "the same for VAT");
+r = await post(anon, "/api/quiz/shown", { date, track: "ct", index: 0, attemptId: uuid() });
+ok(r.status() === 401 && !("question" in (await r.json())), "signed out, the server hands over no question");
 r = await post(anon, "/api/quiz/shown", { date, track: "ct", questionId: day.ct[0], attemptId: uuid() });
 ok(r.status() === 401, "anonymous 'question shown' is refused");
 r = await post(anon, "/api/quiz/check", { sample: true, questionId: sample[0], choice: 0 });
@@ -67,9 +78,17 @@ const A = await player("fair.a");
 r = await post(A.ctx, "/api/quiz/check", { date, track: "ct", questionId: day.ct[0], choice: 0 });
 ok(r.status() === 409 && !("answerIndex" in (await r.json())), "signed in but no attempt id: refused, nothing revealed");
 const X = uuid();
-r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", questionId: day.ct[0], attemptId: X });
+html = await (await A.ctx.request.get(`${base}/quiz/ct/${date}`)).text();
+ok(seenIn(html) === 0, "signed in, the quiz page still carries none of today's questions before Start");
+r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", index: 1, attemptId: X });
+body = await r.json();
+ok(r.status() === 409 && body.error === "order" && !("question" in body), "question 2 is refused before question 1 is answered: no reading ahead");
+r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", index: 5, attemptId: X });
+ok(r.status() === 409 && !("question" in (await r.json())), "so is question 6");
+r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", index: 0, attemptId: X });
 body = await r.json();
 ok(r.status() === 200 && body.attemptId === X && body.scored === true, "first question shown starts today's scored attempt");
+ok(body.question?.id === day.ct[0] && body.question.prompt === qs.get(day.ct[0]).prompt && !("answerIndex" in body.question) && !("explanation" in body.question), "it arrives with the question, and without its answer");
 await new Promise((res) => setTimeout(res, 2100));
 r = await post(A.ctx, "/api/quiz/check", { date, track: "ct", questionId: day.ct[0], choice: 0, attemptId: X, timeMs: 0 });
 body = await r.json();
@@ -85,6 +104,11 @@ ok(body.attemptId === X && body.scored === true, "a second attempt id mid-round 
 ok(sql(`select count(*) from quiz_attempts where player_id='${A.id}' and track='ct'`) === "1", "still only one Corporate Tax attempt exists");
 r = await post(A.ctx, "/api/quiz/check", { date, track: "ct", questionId: day.ct[1], choice: 1, attemptId: X });
 ok((await r.json()).correct === body.correct, "answering the same question again returns the first result");
+r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", index: 2, attemptId: X, withEarlier: true });
+body = await r.json();
+ok(r.status() === 200 && body.question?.id === day.ct[2] && body.earlier?.map((q) => q.id).join() === day.ct.slice(0, 2).join(), "with questions 1 and 2 answered, question 3 is handed over (and the two answered ones, for picking a round back up)");
+r = await post(A.ctx, "/api/quiz/shown", { date, track: "ct", index: 4, attemptId: X });
+ok(r.status() === 409, "but question 5 still isn't");
 
 // ---------- 4. The mixed quiz is shut until both scored rounds are done
 r = await post(A.ctx, "/api/quiz/shown", { date, track: "both", questionId: day.ct[0], attemptId: uuid() });
@@ -99,7 +123,7 @@ async function playUi(P, track, wrong = 0) {
   await P.p.goto(`${base}/quiz/${track}/${date}`);
   await P.p.getByRole("button", { name: /Start quiz|Carry on|Start practice/ }).click();
   let moved = 0;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < N; i++) {
     await P.p.getByRole("button", { name: "Check answer" }).waitFor();
     const prompt = (await P.p.locator("main h1").innerText()).trim();
     const scen = (await P.p.locator("main .bg-paper").count()) ? (await P.p.locator("main .bg-paper").first().innerText()).trim() : "";
@@ -110,7 +134,7 @@ async function playUi(P, track, wrong = 0) {
     if (shown.join("|") !== q.options.map((o) => o.replace(/\s+/g, " ").trim()).join("|")) moved++;
     await P.p.getByRole("radio").nth(at).click();
     await P.p.getByRole("button", { name: "Check answer" }).click();
-    await P.p.getByRole("button", { name: i === 19 ? "See results" : "Next question" }).click();
+    await P.p.getByRole("button", { name: i === N - 1 ? "See results" : "Next question" }).click();
   }
   await P.p.getByText("By topic").waitFor();
   // The streak arrives with the server's "round finished" reply; wait for it
@@ -120,23 +144,23 @@ async function playUi(P, track, wrong = 0) {
 }
 const B = await player("fair.b");
 const ct = await playUi(B, "ct", 3);
-ok(/17\/20/.test(ct.text) && /Scored round/.test(ct.text), "playing by the correct option's text scores 17/20 (3 wrong on purpose): shuffled options are marked correctly");
-ok(ct.moved >= 5, `options are in a different order from the written one on ${ct.moved} of 20 questions`);
+ok(new RegExp(`${N - 3}/${N}`).test(ct.text) && /Scored round/.test(ct.text), `playing by the correct option's text scores ${N - 3}/${N} (3 wrong on purpose): shuffled options are marked correctly`);
+ok(ct.moved >= 2, `options are in a different order from the written one on ${ct.moved} of ${N} questions`);
 const stored = sql(`select score||'|'||scored||'|'||(time_ms > 0) from quiz_attempts where player_id='${B.id}' and track='ct'`);
-ok(stored === "17|true|true", `server record: ${stored}`);
+ok(stored === `${N - 3}|true|true`, `server record: ${stored}`);
 const serverMs = Number(sql(`select time_ms from quiz_attempts where player_id='${B.id}' and track='ct'`));
 const shownTime = ct.text.match(/(\d+):(\d\d)\s*\n?\s*Time/);
 ok(!!shownTime && Math.abs(Number(shownTime[1]) * 60 + Number(shownTime[2]) - Math.round(serverMs / 1000)) <= 1, `results screen shows the server's time (${shownTime?.[0]?.replace(/\s+/g, " ")} vs ${Math.round(serverMs / 1000)}s)`);
 
 // After the scored round, a new attempt today is practice
-r = await post(B.ctx, "/api/quiz/shown", { date, track: "ct", questionId: day.ct[0], attemptId: uuid() });
+r = await post(B.ctx, "/api/quiz/shown", { date, track: "ct", index: 0, attemptId: uuid() });
 ok((await r.json()).scored === false, "after the scored round is finished, a new attempt is practice");
 
 // Mixed opens after both scored rounds
 await B.p.goto(`${base}/quiz`);
 ok(await B.p.getByTestId("locked-both").isVisible(), "mixed still locked with only Corporate Tax done");
 const vat = await playUi(B, "vat", 0);
-ok(/20\/20/.test(vat.text), "VAT played through the screens: 20/20");
+ok(new RegExp(`${N}/${N}`).test(vat.text), `VAT played through the screens: ${N}/${N}`);
 await B.p.goto(`${base}/quiz`);
 ok((await B.p.getByTestId("locked-both").count()) === 0 && (await B.p.locator(`a[href="/quiz/both/${date}"]`).count()) === 1, "mixed quiz unlocks once both scored rounds are finished");
 r = await post(B.ctx, "/api/quiz/shown", { date, track: "both", questionId: day.ct[0], attemptId: uuid() });
@@ -174,7 +198,7 @@ for (let i = 0; i < 5; i++) {
   await s.getByRole("button", { name: i === 4 ? "See how you did" : "Next question" }).click();
 }
 ok((await s.getByTestId("sample-score").innerText()).startsWith("4 out of 5"), "sample round from the home page: 5 questions, no sign-in, '4 out of 5'");
-ok(await s.getByText("an iPhone or Galaxy S26").isVisible(), "the sample result mentions this month's prize");
+ok(await s.getByText("an iPhone or Galaxy S26").isVisible(), "the sample result mentions the monthly prize");
 ok((await s.getByRole("link", { name: "Play today's quiz" }).getAttribute("href")) === "/signin?next=/quiz&src=sample", "its button leads to sign-in, remembering they came from the sample");
 await s.screenshot({ path: join(SHOTS, "sample-done.png") });
 

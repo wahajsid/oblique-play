@@ -1,0 +1,11 @@
+{
+  "perTrack": 10,
+  "mix": { "foundation": 3, "intermediate": 5, "advanced": 2 },
+  "bothShare": {
+    "ct": { "foundation": 2, "intermediate": 2, "advanced": 1 },
+    "vat": { "foundation": 1, "intermediate": 3, "advanced": 1 }
+  },
+  "noRepeatDays": 14,
+  "maxPerTopic": 2,
+  "maxPerFormat": 5
+}

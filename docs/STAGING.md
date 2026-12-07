@@ -14,8 +14,8 @@ Set in Railway, under the `web` service, then **Variables**:
 
 | Variable | Value | Why |
 | --- | --- | --- |
-| `PREVIEW_TODAY` | `2026-12-01` | The game behaves as if today is launch day, so the 1 Dec quiz and document can be played now. Change it to `2026-12-02` and so on to try later days. Remove it to use the real date. |
-| `PRIZES_ENABLED` | `true` | Shows the prizes (December counts as a prize month because of the pinned date). |
+| `PREVIEW_TODAY` | `2026-12-15` | The game behaves as if today is launch day, so the 15 Dec quiz and document can be played now. Change it to `2026-12-16` and so on to try later days, or to `2027-01-05` to see a prize month. Remove it to use the real date. |
+| `PRIZES_ENABLED` | `true` | Shows the prizes. With the date pinned in December they show as starting on 1 Jan 2027; pin a January date to see them running. |
 | `NOINDEX` | `true` | Tells search engines not to list the test copy. |
 | `NEXT_PUBLIC_SITE_URL` | the Railway address | Sign-in links, share links and link previews use this address. |
 | Supabase URL and keys | the test project's | Never the live project's. |
@@ -35,7 +35,9 @@ The test project uses Supabase's built-in email, which **only sends to people on
 
 The Railway service is connected to the GitHub repo `wahajsid/oblique-play`, branch `main`: **every push to `main` redeploys the test copy** (about 3 minutes). Check progress in Railway, project `oblique-play-test`, service `web`, **Deployments**.
 
-When the live site is set up on Vercel from the same repo, one push will update both. If a build fails with a download error (for example a 504 fetching a build tool), it's on Railway's side: press **Redeploy** on that deployment.
+The live game is a second Railway service on the same repo and branch (`docs/GO-LIVE.md`), so one push updates both.
+
+**New database changes don't apply themselves.** When a push adds a file to `supabase/migrations/`, run that file in the test project's SQL Editor (and the live project's). The latest is `20261207000001_ten_question_rounds.sql`. If a build fails with a download error (for example a 504 fetching a build tool), it's on Railway's side: press **Redeploy** on that deployment.
 
 ## When testing is done
 

@@ -158,12 +158,12 @@
     },
     "meta": {
       "appliesFrom": "2023-06-01",
-      "appliesUntil": "2026-12-31",
+      "appliesUntil": "2029-12-31",
       "status": "approved",
       "reviewer": "Ashta, Pranay",
       "reviewedOn": "2026-11-08",
       "source": "oblique:ct-batch-01",
-      "reviewNotes": "Confirm the multinational-group exclusion and the AED 3.15 billion threshold (multinational group as defined for country-by-country reporting) as they apply under Ministerial Decision No. 73 of 2023. | Approved by the team; confirmed by Wahaj on 8 Nov 2026."
+      "reviewNotes": "Confirm the multinational-group exclusion and the AED 3.15 billion threshold (multinational group as defined for country-by-country reporting) as they apply under Ministerial Decision No. 73 of 2023. | Approved by the team; confirmed by Wahaj on 8 Nov 2026. | 7 Dec 2026: appliesUntil moved from 2026-12-31 to 2029-12-31. Ministerial Decision No. 131 of 2026 (29 July 2026, Ministry of Finance) extended the relief to tax periods ending on or before 31 Dec 2029. Reviewers: confirm."
     }
   },
   {
@@ -185,12 +185,12 @@
     },
     "meta": {
       "appliesFrom": "2023-06-01",
-      "appliesUntil": "2026-12-31",
+      "appliesUntil": "2029-12-31",
       "status": "approved",
       "reviewer": "Ashta, Pranay",
       "reviewedOn": "2026-11-08",
       "source": "oblique:ct-batch-01",
-      "reviewNotes": "Approved by the team; confirmed by Wahaj on 8 Nov 2026."
+      "reviewNotes": "Approved by the team; confirmed by Wahaj on 8 Nov 2026. | 7 Dec 2026: appliesUntil moved from 2026-12-31 to 2029-12-31. Ministerial Decision No. 131 of 2026 (29 July 2026, Ministry of Finance) extended the relief to tax periods ending on or before 31 Dec 2029. Reviewers: confirm."
     }
   },
   {

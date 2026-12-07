@@ -1,5 +1,5 @@
 import { LegalPage } from "@/components/LegalPage";
-import { PRIZE_RULES } from "@/lib/prizes";
+import { MAX_POINTS_A_DAY, PRIZE_MONTHS_LONG, PRIZE_RULES } from "@/lib/prizes";
 
 export const metadata = { title: "Prize rules · by Oblique" };
 
@@ -8,7 +8,7 @@ export const metadata = { title: "Prize rules · by Oblique" };
 export default function PrizeRulesPage() {
   const { referralPoints, referralCap, replyDays } = PRIZE_RULES;
   return (
-    <LegalPage title="Monthly prize rules" updated="8 November 2026">
+    <LegalPage title="Monthly prize rules" updated="7 December 2026">
       <h2>Who runs it</h2>
       <p>
         The monthly prizes are run by Oblique Consult [full legal name, licence number and emirate]. [Permit number, if one
@@ -17,7 +17,7 @@ export default function PrizeRulesPage() {
 
       <h2>When</h2>
       <p>
-        Prizes run for three months: December 2026, January 2027 and February 2027. Each month is a separate
+        Prizes run for three months: {PRIZE_MONTHS_LONG}. Each month is a separate
         competition, from the 1st to the last day of the month, in UAE time (GMT+4).
       </p>
 
@@ -41,7 +41,7 @@ export default function PrizeRulesPage() {
       <ul>
         <li>
           1 point for each correct answer in your scored round of each day&apos;s Corporate Tax quiz and VAT quiz: your
-          first go, on the day. That&apos;s up to 40 points a day. The &quot;Both&quot; quiz, practice rounds and past
+          first go, on the day. That&apos;s up to {MAX_POINTS_A_DAY} points a day. The &quot;Both&quot; quiz, practice rounds and past
           days don&apos;t earn points.
         </li>
         <li>

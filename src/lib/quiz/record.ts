@@ -15,7 +15,8 @@ type Db = ReturnType<typeof createAdminClient>;
 //   signin   nobody is signed in
 //   locked   the mixed quiz, before today's Corporate Tax and VAT scored rounds are done
 //   attempt  the attempt id is malformed, finished, or someone else's
-export type Blocked = { blocked: "signin" | "locked" | "attempt" };
+//   order    an earlier question in the round hasn't been answered yet
+export type Blocked = { blocked: "signin" | "locked" | "attempt" | "order" };
 type Attempt = { id: string; scored: boolean };
 
 type Round = {
@@ -37,21 +38,28 @@ type Round = {
 //      today's mixed quiz opens only after both scored rounds are finished.
 //   4. Time is measured here, from when a question was shown to when its
 //      answer arrived. The player's device isn't asked.
+//   5. Questions are handed out one at a time, in order, and only to a
+//      signed-in player's own attempt. A question's clock starts the moment
+//      the server hands it over, so nobody can read ahead and then answer fast.
 
-// Notes that a question is now on the player's screen. Starts the attempt
-// if this is its first question.
-export async function markQuestionShown(input: Round): Promise<{ attemptId: string; scored: boolean } | Blocked> {
+// Hands the player their next question and starts its clock. Starts the
+// attempt if this is its first question. `order` is the round's question
+// ids in play order: every question before this one must already have an
+// answer in this attempt.
+export async function markQuestionShown(
+  input: Round & { order: string[] },
+): Promise<{ attemptId: string; scored: boolean } | Blocked> {
   const opened = await openAttempt(input);
   if ("blocked" in opened) return opened;
   const { db, attempt } = opened;
 
-  const { data: answered } = await db
-    .from("quiz_answers")
-    .select("question_id")
-    .eq("attempt_id", attempt.id)
-    .eq("question_id", input.questionId)
-    .maybeSingle();
-  if (!answered) {
+  const { data: rows, error } = await db.from("quiz_answers").select("question_id").eq("attempt_id", attempt.id);
+  if (error) throw error;
+  const answered = new Set((rows ?? []).map((r) => r.question_id));
+  const earlier = input.order.slice(0, input.order.indexOf(input.questionId));
+  if (earlier.some((id) => !answered.has(id))) return { blocked: "order" };
+
+  if (!answered.has(input.questionId)) {
     // Showing the same question again (a reload, say) doesn't restart its clock.
     await db
       .from("quiz_attempts")

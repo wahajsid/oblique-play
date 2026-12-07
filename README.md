@@ -8,9 +8,9 @@ A free, mobile-first UAE tax learning game by Oblique, served at play.obliquecon
 npm install
 npm run dev            # http://localhost:3000, reloads as you edit
 npm run check:content  # re-checks every document's arithmetic and rules
-npm run build          # what Vercel runs before going live
+npm run build          # what Railway runs before going live
 npm run hubspot:setup  # one-off: creates the HubSpot contact properties
-npm run slides -- 2026-12-01  # "spot the error" LinkedIn slides (docs/marketing/SPOT-THE-ERROR.md)
+npm run slides -- 2026-12-15  # "spot the error" LinkedIn slides (docs/marketing/SPOT-THE-ERROR.md)
 npm run prizes:close -- 2026-11  # records a month's prize winners (docs/PRIZES.md)
 npm run reports        # reports of problems with answers (docs/REPORTS.md)
 npm run weekly:email   # the "3 most-missed questions" email (docs/WEEKLY-EMAIL.md)
@@ -24,6 +24,10 @@ npm run test:db        # database rule tests; npm run test:e2e for the browser t
 ## Audit
 
 A full review of security, usability and commercial potential, with a prioritised fix list: **[docs/AUDIT.md](docs/AUDIT.md)** (10 Nov 2026).
+
+## Going live
+
+The steps to put the game on play.obliqueconsult.com: **[docs/GO-LIVE.md](docs/GO-LIVE.md)**.
 
 ## Test copy
 

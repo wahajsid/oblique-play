@@ -63,8 +63,8 @@ ok(Number(t[A].quiz_points) === 32 && Number(t[A].rounds) === 2, `quiz points = 
 await round(F1, "both", "2026-11-06", 10);
 await round(F2, "ct", "2026-11-06", 10, { scored: false });
 t = await totals(NOV, NOV_END);
-ok(Number(t[A].referrals) === 1 && Number(t[A].referral_points) === 10, "a friend counts once they finish a scored quiz (any track); practice doesn't count");
-ok(Number(t[A].points) === 42, `points = 32 + 10 = 42 (got ${t[A].points})`);
+ok(Number(t[A].referrals) === 1 && Number(t[A].referral_points) === 5, "a friend counts once they finish a scored quiz (any track); practice doesn't count");
+ok(Number(t[A].points) === 37, `points = 32 + 5 = 37 (got ${t[A].points})`);
 ok(!t[F1], "the friend's 'Both' round gives them no prize points");
 
 // Aliases of the referrer's own mailbox don't count; a second account for the same mailbox doesn't count.
@@ -84,14 +84,14 @@ t = await totals(NOV, NOV_END);
 const oct = await totals("2026-10-01", "2026-10-31");
 ok(Number(t[A].referrals) === 2 && Number(oct[A].referrals) === 1, "a referral counts in the month of the friend's first scored round");
 
-// Cap: 12 more friends in November -> 14 referrals, 100 points.
+// Cap: 12 more friends in November -> 14 referrals, 50 points (5 each, 10 friends at most).
 for (let i = 0; i < 12; i++) {
   const f = await signUp(`cap${i}@firm${i}.com`, { referred_by: pa.invite_code });
   await round(f, "vat", "2026-11-10", 1);
 }
 t = await totals(NOV, NOV_END);
-ok(Number(t[A].referrals) === 14 && Number(t[A].referral_points) === 100 && Number(t[A].points) === 132,
-  `14 referrals are capped at 100 points; total 32 + 100 = 132 (got ${t[A].referrals}, ${t[A].referral_points}, ${t[A].points})`);
+ok(Number(t[A].referrals) === 14 && Number(t[A].referral_points) === 50 && Number(t[A].points) === 82,
+  `14 referrals are capped at 50 points; total 32 + 50 = 82 (got ${t[A].referrals}, ${t[A].referral_points}, ${t[A].points})`);
 
 // Prize board: entered, not excluded, at least one scored round.
 const B = await signUp("b@corp.ae"), C = await signUp("c@corp.ae"), D = await signUp("d@corp.ae"), S = await signUp("staff@obliqueconsult.com"), R = await signUp("r@corp.ae");
@@ -105,7 +105,7 @@ ok((await player(S)).prize_excluded === true && (await player(B)).prize_excluded
 await db.query(`update players set display_name='Sara', leaderboard_mode='name' where id=$1`, [A]);
 const board = await q(`select * from prize_board($1, 10, $2)`, [NOV, D]);
 ok(board.map((r) => r.name).join() === `Sara,${(await player(B)).anonymous_name},${(await player(C)).anonymous_name}`,
-  "order: Sara 132, then B and C on 40 each; B first on time (100s vs 110s)");
+  "order: Sara 82, then B and C on 40 each; B first on time (100s vs 110s)");
 ok(board.map((r) => Number(r.rank)).join() === "1,2,3", "ranks 1, 2, 3");
 ok(!board.some((r) => r.player_id === S), "an excluded (staff) player never appears");
 ok(!board.some((r) => r.player_id === D), "a player who hasn't entered isn't on the prize board, even when asking");

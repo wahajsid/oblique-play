@@ -34,7 +34,7 @@
     "format": "scenario",
     "difficulty": "foundation",
     "topic": "small_business_relief",
-    "scenario": "A UAE-resident company had revenue of AED 2.8 million in both the current and the previous tax period. The current tax period starts on or after 1 June 2023 and ends on or before 31 December 2026.",
+    "scenario": "A UAE-resident company had revenue of AED 2.8 million in both the current and the previous tax period. The current tax period starts on or after 1 June 2023 and ends on or before 31 December 2029.",
     "prompt": "Under Small Business Relief (Article 21 of Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 73 of 2023), what happens if it makes a valid election for the relief for the current tax period?",
     "options": [
       "The taxable person automatically receives Small Business Relief without needing to make any election",
@@ -46,16 +46,16 @@
     "explanation": {
       "what": "A resident person whose revenue does not exceed AED 3,000,000 in the current and previous tax periods can elect Small Business Relief, and is then treated as having no taxable income for that period.",
       "why": "AED 2.8 million is under the AED 3,000,000 limit in both periods, so a valid election means no Corporate Tax for the period. The relief has to be elected; it isn't automatic. It removes the tax on the whole taxable income, not just a registration step. Being close to the limit doesn't affect eligibility unless revenue actually goes over it.",
-      "reference": "Federal Decree-Law No. 47 of 2022, Article 21; Ministerial Decision No. 73 of 2023"
+      "reference": "Federal Decree-Law No. 47 of 2022, Article 21; Ministerial Decision No. 73 of 2023, as amended by Ministerial Decision No. 131 of 2026"
     },
     "meta": {
       "appliesFrom": "2023-06-01",
-      "appliesUntil": "2026-12-31",
+      "appliesUntil": "2029-12-31",
       "status": "approved",
       "reviewer": "Ashta, Pranay",
       "reviewedOn": "2026-11-08",
       "source": "passdrill:tax-uae-tax-002",
-      "reviewNotes": "Small Business Relief covers tax periods ending on or before 31 Dec 2026; retire or rewrite this item for 2027. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, high confidence, chose option 2): Minor: scenario frames eligibility as periods 'ending on or before 31 December 2026', but Ministerial Decision 131 of 2026 (29 July 2026) extended SBR to tax periods ending on or before 31 Dec 2029. Not wrong (2026 is still inside the window), but the 2026 cut-off framing is out of date. The scenario also doesn't say the company isn't an MNE-group member (also a condition). Source: Art 21(1) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 73/2023 Art 2; MD 131/2026 https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf | Approved by the team; confirmed by Wahaj on 8 Nov 2026."
+      "reviewNotes": "Small Business Relief now covers tax periods ending on or before 31 Dec 2029. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, high confidence, chose option 2): Minor: scenario frames eligibility as periods 'ending on or before 31 December 2026', but Ministerial Decision 131 of 2026 (29 July 2026) extended SBR to tax periods ending on or before 31 Dec 2029. Not wrong (2026 is still inside the window), but the 2026 cut-off framing is out of date. The scenario also doesn't say the company isn't an MNE-group member (also a condition). Source: Art 21(1) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 73/2023 Art 2; MD 131/2026 https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf | Approved by the team; confirmed by Wahaj on 8 Nov 2026. | 7 Dec 2026: appliesUntil moved from 2026-12-31 to 2029-12-31. Ministerial Decision No. 131 of 2026 (29 July 2026, Ministry of Finance) extended the relief to tax periods ending on or before 31 Dec 2029. Reviewers: confirm. The scenario's cut-off date was updated to 31 December 2029 to match, and the reference now names the amending decision."
     }
   },
   {
@@ -630,12 +630,12 @@
     },
     "meta": {
       "appliesFrom": "2023-06-01",
-      "appliesUntil": "2026-12-31",
+      "appliesUntil": "2029-12-31",
       "status": "approved",
       "reviewer": "Ashta, Pranay",
       "reviewedOn": "2026-11-08",
       "source": "passdrill:tax-uae-tax-034",
-      "reviewNotes": "Small Business Relief covers tax periods ending on or before 31 Dec 2026; retire or rewrite this item for 2027. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 1): The keyed option attributes the lasting bar to 'Article 21'. It actually comes from Art 21(1)(a) plus MD 73/2023 Art 2 (revenue for the relevant AND previous tax periods must not exceed AED 3m each). 'Permanently... every subsequent tax period' overstates things, because SBR itself only runs to periods ending on or before 31 Dec 2029 (MD 131/2026). The scenario also doesn't state that the AED 3.2m period was a CT tax period starting on or after 1 June 2023. The answer is right but needs tighter wording. Source: Art 21(1)(a) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 73/2023 Art 2; MD 131/2026 | Approved by the team; confirmed by Wahaj on 8 Nov 2026."
+      "reviewNotes": "Small Business Relief now covers tax periods ending on or before 31 Dec 2029. Also live on passdrill.org (public), so the answer can be searched. | VERIFIER (blind check, 20 Oct 2026, medium confidence, chose option 1): The keyed option attributes the lasting bar to 'Article 21'. It actually comes from Art 21(1)(a) plus MD 73/2023 Art 2 (revenue for the relevant AND previous tax periods must not exceed AED 3m each). 'Permanently... every subsequent tax period' overstates things, because SBR itself only runs to periods ending on or before 31 Dec 2029 (MD 131/2026). The scenario also doesn't state that the AED 3.2m period was a CT tax period starting on or after 1 June 2023. The answer is right but needs tighter wording. Source: Art 21(1)(a) FDL 47/2022 (MoF unofficial EN text, https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf); MD 73/2023 Art 2; MD 131/2026 | Approved by the team; confirmed by Wahaj on 8 Nov 2026. | 7 Dec 2026: appliesUntil moved from 2026-12-31 to 2029-12-31. Ministerial Decision No. 131 of 2026 (29 July 2026, Ministry of Finance) extended the relief to tax periods ending on or before 31 Dec 2029. Reviewers: confirm."
     }
   },
   {

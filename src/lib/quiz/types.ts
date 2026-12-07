@@ -53,7 +53,7 @@ export type PublicQuestion = Pick<QuizQuestion, "id" | "track" | "format" | "top
 
 export type DailySet = {
   date: string; // YYYY-MM-DD, UAE calendar
-  ct: string[]; // 20 question ids, in play order
+  ct: string[]; // 10 question ids, in play order
   vat: string[];
 };
 

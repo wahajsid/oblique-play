@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { winner } from "@/lib/cards";
 import { challengeLabel, challengeUrl, displayName, getChallenge, onLabel, type Challenge } from "@/lib/challenges";
 import { getDailySet, getPlayIds, getPublicQuestions } from "@/lib/quiz/content";
+import { uaeToday } from "@/lib/quiz/dates";
 import { getShiftDocuments } from "@/lib/review/content";
 import { formatTime } from "@/lib/review/progress";
 
@@ -44,7 +45,9 @@ export default async function ChallengePage({ params }: Params) {
   // A preview of the first question or document, before sign-up.
   let preview: { heading: string; text: string } | null = null;
   if (c.kind === "quiz") {
-    const day = getDailySet(c.setDate!);
+    // Never from today's set: its questions are handed out one at a time
+    // to signed-in players, and each one's clock starts when it is.
+    const day = c.setDate! < uaeToday() ? getDailySet(c.setDate!) : null;
     const first = day ? getPublicQuestions(getPlayIds(day, c.track!).slice(0, 1))[0] : null;
     if (first) preview = { heading: "First question", text: first.prompt };
   } else {

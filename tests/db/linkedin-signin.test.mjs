@@ -74,7 +74,7 @@ ok((await apply(uid(), "linkedin", code, null, true)) === false, "an unknown pla
 await db.query(`insert into quiz_attempts(id,player_id,track,set_date,scored) values ($1,$2,'ct','2026-12-02',true)`, ["11111111-1111-1111-1111-111111111111", A]);
 await db.query(`update quiz_attempts set completed_at=now(), score=12, total=20, time_ms=90000 where id='11111111-1111-1111-1111-111111111111'`);
 const t = (await q(`select * from prize_totals('2026-12-01','2026-12-31')`)).find((r) => r.player_id === referrer);
-ok(t && Number(t.referral_points) === 10, `the referrer earns 10 bonus points once the LinkedIn friend finishes a scored quiz (got ${t?.referral_points})`);
+ok(t && Number(t.referral_points) === 5, `the referrer earns 5 bonus points once the LinkedIn friend finishes a scored quiz (got ${t?.referral_points})`);
 
 // Only the server may call it
 await db.exec(`set role authenticated; set request.jwt.claim.sub = '${A}'`);

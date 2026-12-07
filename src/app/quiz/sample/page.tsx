@@ -1,5 +1,6 @@
 import { SampleQuiz } from "@/components/quiz/SampleQuiz";
-import { PRIZE_GIFTS, prizesRunning } from "@/lib/prizes";
+import { longDate } from "@/lib/quiz/dates";
+import { FIRST_PRIZE_MONTH, PRIZE_GIFTS, prizePhase, prizesEnabled } from "@/lib/prizes";
 import { getSampleQuestions } from "@/lib/quiz/content";
 
 export const metadata = {
@@ -14,5 +15,14 @@ export const dynamic = "force-dynamic";
 // The five questions are fixed and already public, so nothing here helps
 // with the day's scored quizzes.
 export default function SamplePage() {
-  return <SampleQuiz questions={getSampleQuestions()} prize={prizesRunning() ? PRIZE_GIFTS[0] : null} />;
+  // In a prize month the result says what the top player wins; in the
+  // weeks before the first one it says when prizes start.
+  const phase = prizesEnabled ? prizePhase() : "after";
+  return (
+    <SampleQuiz
+      questions={getSampleQuestions()}
+      prize={phase === "after" ? null : PRIZE_GIFTS[0]}
+      prizeStarts={phase === "before" ? longDate(FIRST_PRIZE_MONTH) : null}
+    />
+  );
 }

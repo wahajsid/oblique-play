@@ -1,7 +1,7 @@
 {
-  "months": ["2026-12-01", "2027-01-01", "2027-02-01"],
+  "months": ["2027-01-01", "2027-02-01", "2027-03-01"],
   "gifts": ["iPhone or Galaxy S26", "AirPods", "Power bank"],
-  "referralPoints": 10,
+  "referralPoints": 5,
   "referralCap": 10,
   "replyDays": 14
 }

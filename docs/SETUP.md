@@ -1,5 +1,7 @@
 # Account setup
 
+> **7 Dec 2026:** the game is hosted on **Railway**, not Vercel. For the short list of steps to go live, use **[GO-LIVE.md](GO-LIVE.md)**. This page keeps the detail for each service; wherever it says "Vercel", read "the Railway `web` service's Variables".
+
 What exists today (found 19 Oct 2026 from past sessions, the oblique-os and passdrill repos, and public DNS):
 
 | Service | Status |

@@ -6,11 +6,12 @@
 // Days already in the schedule are never changed, so past sets (and any
 // challenge links to them) stay the same. New days are added after the last
 // scheduled day. For each day and track it picks:
-//   - 5 foundation, 10 intermediate and 5 advanced questions
+//   - 3 foundation, 5 intermediate and 2 advanced questions (10 a track;
+//     the numbers live in src/content/quiz/format.json)
 //   - none used in the previous 14 days
 //   - least recently used first (never-used before used), so the whole
 //     bank gets played before anything comes round again
-//   - no more than 3 questions on one topic, and no more than half of the
+//   - no more than 2 questions on one topic, and no more than half of the
 //     day in one format (multiple choice, true/false and so on), where the
 //     bank allows
 //   - only questions whose rule applies on that day
@@ -25,10 +26,11 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const quizDir = join(root, "src/content/quiz");
 const schedulePath = join(quizDir, "schedule.json");
-const MIX = { foundation: 5, intermediate: 10, advanced: 5 };
-const NO_REPEAT_DAYS = 14;
-const MAX_PER_TOPIC = 3;
-const MAX_PER_FORMAT = 10;
+const format = JSON.parse(readFileSync(join(quizDir, "format.json"), "utf8"));
+const MIX = format.mix;
+const NO_REPEAT_DAYS = format.noRepeatDays;
+const MAX_PER_TOPIC = format.maxPerTopic;
+const MAX_PER_FORMAT = format.maxPerFormat;
 const TRACKS = ["ct", "vat"];
 
 const args = process.argv.slice(2);

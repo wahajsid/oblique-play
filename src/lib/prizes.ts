@@ -1,6 +1,7 @@
 import "server-only";
 
 import rules from "@/content/prizes.json";
+import format from "@/content/quiz/format.json";
 import { uaeToday } from "@/lib/quiz/dates";
 import { authEnabled } from "@/lib/supabase/config";
 import { createAdminClient, getSignedInPlayer } from "@/lib/supabase/server";
@@ -17,6 +18,22 @@ export const PRIZE_RULES = rules;
 export const PRIZE_GIFTS = rules.gifts;
 export const FIRST_PRIZE_MONTH = rules.months[0];
 export const LAST_PRIZE_MONTH = rules.months[rules.months.length - 1];
+
+// The most quiz points a player can earn in a day: one scored round on each
+// of the two tracks.
+export const MAX_POINTS_A_DAY = 2 * format.perTrack;
+
+const monthWord = (m: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(`${m}T00:00:00Z`).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+
+// "Jan to Mar", for labels.
+export const PRIZE_MONTHS_SHORT = `${monthWord(FIRST_PRIZE_MONTH, { month: "short" })} to ${monthWord(LAST_PRIZE_MONTH, { month: "short" })}`;
+
+// "January 2027, February 2027 and March 2027", for sentences.
+export const PRIZE_MONTHS_LONG = rules.months
+  .map((m) => monthWord(m, { month: "long", year: "numeric" }))
+  .join(", ")
+  .replace(/, ([^,]*)$/, " and $1");
 
 export function isPrizeMonth(month: string): boolean {
   return rules.months.includes(month);

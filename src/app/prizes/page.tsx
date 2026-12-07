@@ -13,6 +13,7 @@ import {
   getWinners,
   isPrizeMonth,
   LAST_PRIZE_MONTH,
+  MAX_POINTS_A_DAY,
   lastDayOf,
   monthName,
   previousMonth,
@@ -25,7 +26,7 @@ import { siteUrl } from "@/lib/supabase/config";
 
 export const metadata = {
   title: "Monthly prizes · by Oblique",
-  description: "Each month from December 2026 to February 2027, the top 3 players win an iPhone or Galaxy S26, AirPods or a power bank. Free to enter.",
+  description: "Each month from January to March 2027, the top 3 players win an iPhone or Galaxy S26, AirPods or a power bank. Free to enter.",
 };
 export const dynamic = "force-dynamic";
 
@@ -75,7 +76,7 @@ export default async function PrizesPage() {
           <ul className="mt-2 space-y-2 text-sm text-muted">
             <li>
               <b className="text-ink">1 point per correct answer</b> in your first go at each day&apos;s Corporate Tax and VAT
-              quizzes. That&apos;s up to 40 a day. &quot;Both&quot;, practice rounds and past days don&apos;t count.
+              quizzes. That&apos;s up to {MAX_POINTS_A_DAY} a day. &quot;Both&quot;, practice rounds and past days don&apos;t count.
             </li>
             <li>
               <b className="text-ink">+{referralPoints} points per friend</b> who signs up with your link and finishes a

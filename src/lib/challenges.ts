@@ -4,7 +4,7 @@ import shiftsData from "@/content/review/shifts.json";
 import { longDate } from "@/lib/quiz/dates";
 import { finishQuizAttempt } from "@/lib/quiz/record";
 import { finishAttempt } from "@/lib/review/record";
-import { getDailySet, getPlayIds, isPlayTrack, TRACKS } from "@/lib/quiz/content";
+import { getDailySet, getPlayIds, isPlayTrack, QUIZ_FORMAT, TRACKS } from "@/lib/quiz/content";
 import { getShiftDocuments } from "@/lib/review/content";
 import { newCode } from "@/lib/milestones";
 import { authEnabled, siteUrl } from "@/lib/supabase/config";
@@ -168,7 +168,7 @@ export async function createChallenge(input: {
 
 function quizTotal(track: string, date: string): number {
   const day = getDailySet(date);
-  return day && isPlayTrack(track) ? getPlayIds(day, track).length : 20;
+  return day && isPlayTrack(track) ? getPlayIds(day, track).length : QUIZ_FORMAT.perTrack;
 }
 
 // The name on the card: one typed in now (also saved as the display name if

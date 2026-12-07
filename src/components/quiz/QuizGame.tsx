@@ -25,7 +25,7 @@ import { QuizResults } from "./QuizResults";
 
 export type GameQuestion = PublicQuestion & { topicLabel: string };
 
-type Phase = "intro" | "answering" | "checking" | "feedback" | "done";
+type Phase = "intro" | "loading" | "answering" | "checking" | "feedback" | "done";
 type CheckReply = QuizCheckResult & { scored: boolean | null };
 
 const LEVEL: Record<GameQuestion["difficulty"], string> = {
@@ -46,7 +46,13 @@ type Props = {
   trackTitle: string;
   date: string;
   isToday: boolean;
-  questions: GameQuestion[];
+  // How many questions the round has, and its mix in words.
+  total: number;
+  mix: string;
+  // The questions, when they came with the page: only with sign-in switched
+  // off (local development). With sign-in on this is null, and each question
+  // is fetched from the server in order, which starts its clock first.
+  preloaded: GameQuestion[] | null;
   needsSignIn: boolean;
   signedIn: boolean;
   draft: boolean;
@@ -59,9 +65,9 @@ type Props = {
 };
 
 export function QuizGame(props: Props) {
-  const { track, trackTitle, date, isToday, questions, needsSignIn, signedIn, draft, serverScored, profile, challenge } = props;
+  const { track, trackTitle, date, isToday, total, mix, preloaded, needsSignIn, signedIn, draft, serverScored, profile, challenge } = props;
   const key = runKey(track, date);
-  const total = questions.length;
+  const [questions, setQuestions] = useState<(GameQuestion | undefined)[]>(() => preloaded ?? Array.from({ length: total }));
   const [phase, setPhase] = useState<Phase>("intro");
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
@@ -73,6 +79,8 @@ export function QuizGame(props: Props) {
   const [reply, setReply] = useState<CheckReply | null>(null);
   const [scored, setScored] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // A question that couldn't be fetched: shown with a "Try again" button.
+  const [loadError, setLoadError] = useState<{ text: string; retry: boolean } | null>(null);
   const [savedRun, setSavedRun] = useState<QuizRun | null>(null);
   // A finished scored round is known on the server, so the first render
   // already says "practice" instead of flashing "Start quiz".
@@ -132,24 +140,49 @@ export function QuizGame(props: Props) {
     return status === 401 || status === 403;
   };
 
-  const showQuestion = (i: number, run: QuizAnswer[] = answers) => {
+  // Puts question i on screen. Signed in, the question itself comes from the
+  // server, which starts the attempt (on its first question) and that
+  // question's clock before handing it over. The time that counts is
+  // measured there. `withEarlier` also fetches the questions already
+  // answered, for the results screen of a round picked back up.
+  const showQuestion = async (i: number, run: QuizAnswer[] = answers, withEarlier = false) => {
     setIndex(i);
     setChoice(null);
     setReply(null);
     setError(null);
-    setPhase("answering");
-    qStart.current = performance.now();
-    setTick(0);
     window.scrollTo({ top: 0 });
-    // Starts this question's clock on the server (and the attempt, on its
-    // first question). The time that counts is measured there.
-    if (signedIn) {
-      send("/api/quiz/shown", { date, track, questionId: questions[i].id, attemptId: attemptRef.current, challengeCode: challenge?.code })
-        .then(async (res) => {
-          if (leaveIfBlocked(res.status)) return;
-          if (res.ok) adoptAttempt((await res.json()).attemptId, run);
-        })
-        .catch(() => {});
+    const begin = () => {
+      setPhase("answering");
+      qStart.current = performance.now();
+      setTick(0);
+    };
+    if (!signedIn) return begin();
+
+    setPhase("loading");
+    try {
+      const res = await send("/api/quiz/shown", { date, track, index: i, attemptId: attemptRef.current, challengeCode: challenge?.code, withEarlier });
+      if (leaveIfBlocked(res.status)) return;
+      if (res.status === 409) {
+        // The round on this device is out of step with the server's record
+        // (finished elsewhere, say). Start from a clean slate.
+        clearQuizRun(key);
+        setSavedRun(null);
+        setLoadError({ text: "This round can't be carried on from here. Go back and start again.", retry: false });
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      const d = (await res.json()) as { attemptId: string; question: GameQuestion; earlier?: GameQuestion[] };
+      adoptAttempt(d.attemptId, run);
+      setQuestions((prev) => {
+        const next = [...prev];
+        (d.earlier ?? []).forEach((e, k) => (next[k] = e));
+        next[i] = d.question;
+        return next;
+      });
+      setLoadError(null);
+      begin();
+    } catch {
+      setLoadError({ text: "We couldn't load that question. Check your connection and try again.", retry: true });
     }
   };
 
@@ -166,7 +199,7 @@ export function QuizGame(props: Props) {
       attemptRef.current = savedRun.attemptId;
       setAttemptId(savedRun.attemptId);
       setStartedAt(savedRun.startedAt);
-      showQuestion(savedRun.answers.length, savedRun.answers);
+      showQuestion(savedRun.answers.length, savedRun.answers, true);
     } else {
       clearQuizRun(key);
       setAnswers([]);
@@ -181,7 +214,7 @@ export function QuizGame(props: Props) {
   };
 
   const check = async () => {
-    if (choice === null) return;
+    if (choice === null || !q) return;
     const timeMs = performance.now() - qStart.current;
     setPhase("checking");
     buzz();
@@ -253,6 +286,7 @@ export function QuizGame(props: Props) {
         date={date}
         isToday={isToday}
         total={total}
+        mix={mix}
         resumeAt={savedRun ? savedRun.answers.length + 1 : null}
         // A scored round in progress can only be picked up, not restarted:
         // restarting would mean seeing the questions before a second try.
@@ -274,7 +308,7 @@ export function QuizGame(props: Props) {
         trackTitle={trackTitle}
         date={date}
         isToday={isToday}
-        questions={questions}
+        questions={questions.filter((x): x is GameQuestion => !!x)}
         answers={answers}
         timeMs={serverTimeMs ?? doneMs}
         scored={!!scored}
@@ -284,6 +318,43 @@ export function QuizGame(props: Props) {
         stats={stats}
         onReplay={() => start(false)}
       />
+    );
+  }
+
+  // Waiting for the server to hand over the question.
+  if (phase === "loading" || !q) {
+    return (
+      <>
+        <header className="flex h-14 items-center justify-between px-4">
+          <Link href="/quiz" className="-ml-2 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted">
+            <span aria-hidden="true">←</span> Quiz
+          </Link>
+          <p className="text-sm font-medium tabular-nums">
+            {index + 1} / {total}
+          </p>
+          <ObliqueMark height={16} />
+        </header>
+        <main className="flex flex-1 flex-col px-4 pt-6" aria-live="polite">
+          {loadError ? (
+            <>
+              <p role="alert" className="rounded-lg bg-notquite-soft px-3 py-2 text-sm text-notquite">
+                {loadError.text}
+              </p>
+              {loadError.retry ? (
+                <button type="button" onClick={() => showQuestion(index, answers, index > 0)} className="mt-4 min-h-14 rounded-full btn-primary px-4 text-base font-semibold">
+                  Try again
+                </button>
+              ) : (
+                <Link href="/quiz" className="mt-4 flex min-h-14 items-center justify-center rounded-full btn-primary px-4 text-base font-semibold">
+                  Back to the quiz
+                </Link>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-muted">Loading question {index + 1}…</p>
+          )}
+        </main>
+      </>
     );
   }
 
@@ -436,6 +507,7 @@ function Intro(props: {
   date: string;
   isToday: boolean;
   total: number;
+  mix: string;
   resumeAt: number | null;
   practice: boolean;
   // Today's scored round was started on another device and isn't finished.
@@ -446,7 +518,7 @@ function Intro(props: {
   challenge: ChallengeInfo | null;
   onStart: (resume: boolean) => void;
 }) {
-  const { trackTitle, date, isToday, total, resumeAt, practice, pickUp, needsSignIn, draft, canRestart, challenge, onStart } = props;
+  const { trackTitle, date, isToday, total, mix, resumeAt, practice, pickUp, needsSignIn, draft, canRestart, challenge, onStart } = props;
   return (
     <>
       <header className="flex h-14 items-center justify-between px-4">
@@ -461,8 +533,7 @@ function Intro(props: {
         </p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">{trackTitle}</h1>
         <p className="mt-2 text-base text-muted">
-          {total} questions: 5 foundation, 10 intermediate and 5 advanced. After each one you&apos;ll see the rule and why it
-          applies.
+          {total} questions: {mix}. After each one you&apos;ll see the rule and why it applies.
         </p>
 
         {challenge && <ChallengeBanner challenge={challenge} />}
@@ -489,7 +560,7 @@ function Intro(props: {
           ) : (
             <p>
               <span className="font-semibold">One scored attempt today.</span> One point per correct answer; time breaks ties.
-              It starts when you tap Start. Once you&apos;ve finished, you can play again as practice.
+              Each question&apos;s clock starts when it appears. Once you&apos;ve finished, you can play again as practice.
             </p>
           )}
         </div>

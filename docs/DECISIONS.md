@@ -2,7 +2,21 @@
 
 Changes to the product plan (dated 20 Oct 2026), agreed 19 Oct 2026.
 
-## Decided
+## Changed on 7 Dec 2026 (these replace the matching rows and notes below)
+
+| Topic | Decision |
+| --- | --- |
+| Launch date | **Tue 15 Dec 2026.** The 1 Dec launch didn't happen: the game was not yet hosted. |
+| Round size | **10 questions a track a day** (was 20): 3 foundation, 5 intermediate, 2 advanced. The numbers live in `src/content/quiz/format.json`. "Both" takes 5 from each track: Corporate Tax gives 2 / 2 / 1 and VAT gives 1 / 3 / 1, so the mix stays 3 / 5 / 2. At most 2 questions a topic in a round. |
+| Why 10 | It halves the review load and makes the bank last. 200 approved questions a track hold 16 days of unique sets (50 foundation ÷ 3 a day), against 10 days before, and the 14-day no-repeat rule can now be kept for as long as needed: the schedule runs from 15 Dec 2026 to 31 Jan 2027 with no question repeated in under 16 days. The first repeats arrive on 31 Dec. |
+| Prize months | **January, February and March 2027** (were Dec to Feb). December is a warm-up; the first gifts are decided on 31 January. |
+| Prize points | Up to 20 quiz points a day (was 40). A referred friend is worth **5** (was 10), still up to 10 friends a month, so referrals stay about 8% of a month's maximum. |
+| Hosting | **Railway**, alongside the tax calculators, at `play.obliqueconsult.com`. Vercel is no longer planned. See `docs/GO-LIVE.md`. |
+| Fair play | Questions are no longer sent with the quiz page. The server hands them out one at a time, in order, to a signed-in player's own round, and starts each question's clock as it does. Before this, anyone could read all of the day's scored questions without signing in. |
+| If the schedule runs out | The game replays the schedule from its first day instead of showing "not ready yet". `/api/health` reports how many scheduled days are left. |
+| Small Business Relief questions | 12 approved questions were set to stop after 31 Dec 2026. Ministerial Decision No. 131 of 2026 extended the relief to tax periods ending on or before 31 Dec 2029, so they now run to that date. One scenario (`ct-pd-002`) named the old cut-off and was updated. Reviewers to confirm. |
+
+## Decided (19 Oct 2026, with later changes above)
 
 | Topic | Decision |
 | --- | --- |

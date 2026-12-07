@@ -12,7 +12,9 @@ const LETTERS = ["A", "B", "C", "D"];
 
 // Five sample questions anyone can play without signing in: a taste of the
 // daily quiz before being asked for an email. Nothing is saved.
-export function SampleQuiz({ questions, prize }: { questions: GameQuestion[]; prize: string | null }) {
+// `prize` is the top gift while prizes are on; `prizeStarts` is set in the
+// weeks before the first prize month.
+export function SampleQuiz({ questions, prize, prizeStarts }: { questions: GameQuestion[]; prize: string | null; prizeStarts: string | null }) {
   const total = questions.length;
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
@@ -52,11 +54,19 @@ export function SampleQuiz({ questions, prize }: { questions: GameQuestion[]; pr
           </h1>
           <p className="mt-2 text-base text-muted">
             {score === total ? "A clean sheet. " : score >= 3 ? "A good start. " : "That's what the game is for. "}
-            Today&apos;s real quiz is 20 fresh questions, the same for everyone, with a leaderboard.
+            Today&apos;s real quiz is 10 fresh questions a track, the same for everyone, with a leaderboard.
           </p>
           {prize && (
             <p className="mt-4 rounded-2xl bg-accent-soft px-4 py-3 text-sm">
-              This month&apos;s top player wins <b>an {prize}</b>.
+              {prizeStarts ? (
+                <>
+                  Monthly prizes start on {prizeStarts}: each month&apos;s top player wins <b>an {prize}</b>.
+                </>
+              ) : (
+                <>
+                  This month&apos;s top player wins <b>an {prize}</b>.
+                </>
+              )}
             </p>
           )}
           <div className="mt-auto flex flex-col gap-2 pt-8 pb-safe">

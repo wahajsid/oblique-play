@@ -28,7 +28,7 @@ if (!id || !/^(\d{4}-\d{2}-\d{2}|[a-z0-9-]+)$/.test(id)) {
 const read = (f) => JSON.parse(readFileSync(join(root, "src/content/review", f), "utf8"));
 const daily = read("daily.json");
 const all = [...daily, ...[1, 2, 3, 4, 5, 6].flatMap((n) => read(`shift-${n}.json`))];
-const DAILY_START = "2026-12-01";
+const DAILY_START = "2026-12-15";
 let date = null;
 let doc;
 if (/^\d{4}-\d{2}-\d{2}$/.test(id)) {

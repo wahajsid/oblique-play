@@ -1,6 +1,7 @@
 import "server-only";
 
 import { allQuestions } from "@/content/quiz/questions";
+import format from "@/content/quiz/format.json";
 import sampleData from "@/content/quiz/sample.json";
 import scheduleData from "@/content/quiz/schedule.json";
 import topicsData from "@/content/quiz/topics.json";
@@ -15,9 +16,9 @@ const schedule = scheduleData as DailySet[];
 const topics = topicsData as Record<Track, Record<string, string>>;
 
 export const TRACKS: Record<PlayTrack, { title: string; short: string; summary: string }> = {
-  ct: { title: "Corporate Tax", short: "Corporate Tax", summary: "20 Corporate Tax questions" },
-  vat: { title: "VAT", short: "VAT", summary: "20 VAT questions" },
-  both: { title: "Mixed: Corporate Tax and VAT", short: "Mixed", summary: "10 Corporate Tax and 10 VAT, for practice" },
+  ct: { title: "Corporate Tax", short: "Corporate Tax", summary: `${format.perTrack} Corporate Tax questions` },
+  vat: { title: "VAT", short: "VAT", summary: `${format.perTrack} VAT questions` },
+  both: { title: "Mixed: Corporate Tax and VAT", short: "Mixed", summary: `${format.perTrack / 2} Corporate Tax and ${format.perTrack / 2} VAT, for practice` },
 };
 
 export function isPlayTrack(s: string): s is PlayTrack {
@@ -30,9 +31,24 @@ export function topicLabel(track: Track, topic: string): string {
 
 // A day's set, but never one from the future: tomorrow's questions stay
 // private until midnight UAE time.
+//
+// If the schedule has run out, the game doesn't go dark: it replays the
+// schedule from its first day, one day at a time, until new days are added
+// (npm run quiz:schedule). /api/health says how many scheduled days are left.
 export function getDailySet(date: string): DailySet | null {
   if (!isIsoDate(date) || date > uaeToday()) return null;
-  return schedule.find((d) => d.date === date) ?? null;
+  const exact = schedule.find((d) => d.date === date);
+  if (exact) return exact;
+  const last = schedule.at(-1);
+  if (!last || date <= last.date) return null;
+  const daysPast = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${last.date}T00:00:00Z`)) / 86_400_000);
+  return { ...schedule[(daysPast - 1) % schedule.length], date };
+}
+
+// How many days of freshly scheduled sets are left, counting today. 0 means
+// today's set is a replay.
+export function scheduledDaysLeft(today = uaeToday()): number {
+  return schedule.filter((d) => d.date >= today).length;
 }
 
 export function getPastDates(): string[] {
@@ -40,13 +56,12 @@ export function getPastDates(): string[] {
   return schedule.map((d) => d.date).filter((d) => d <= today).reverse();
 }
 
-// "Both" takes 10 of the day's 20 from each track so the mix stays
-// 5 foundation / 10 intermediate / 5 advanced overall:
-// Corporate Tax gives 3 / 5 / 2 and VAT gives 2 / 5 / 3.
-const BOTH_SHARE: Record<Track, Record<Difficulty, number>> = {
-  ct: { foundation: 3, intermediate: 5, advanced: 2 },
-  vat: { foundation: 2, intermediate: 5, advanced: 3 },
-};
+// A day's round is 10 questions a track: 3 foundation, 5 intermediate and
+// 2 advanced (src/content/quiz/format.json). "Both" takes 5 of the day's 10
+// from each track so the mix stays 3 / 5 / 2 overall: Corporate Tax gives
+// 2 / 2 / 1 and VAT gives 1 / 3 / 1.
+export const QUIZ_FORMAT = format;
+const BOTH_SHARE: Record<Track, Record<Difficulty, number>> = format.bothShare;
 const ORDER: Difficulty[] = ["foundation", "intermediate", "advanced"];
 
 export function getPlayIds(day: DailySet, track: PlayTrack): string[] {
@@ -95,21 +110,23 @@ function optionOrder(q: QuizQuestion, seed: string): number[] {
 }
 
 // `seed` is the player's id; without one the written order is used.
+export function getPublicQuestion(id: string, seed = ""): PublicQuestion & { topicLabel: string } {
+  const q = questionsById.get(id)!;
+  return {
+    id: q.id,
+    track: q.track,
+    format: q.format,
+    difficulty: q.difficulty,
+    topic: q.topic,
+    topicLabel: topicLabel(q.track, q.topic),
+    scenario: q.scenario,
+    prompt: q.prompt,
+    options: optionOrder(q, seed).map((i) => q.options[i]),
+  };
+}
+
 export function getPublicQuestions(ids: string[], seed = ""): (PublicQuestion & { topicLabel: string })[] {
-  return ids.map((id) => {
-    const q = questionsById.get(id)!;
-    return {
-      id: q.id,
-      track: q.track,
-      format: q.format,
-      difficulty: q.difficulty,
-      topic: q.topic,
-      topicLabel: topicLabel(q.track, q.topic),
-      scenario: q.scenario,
-      prompt: q.prompt,
-      options: optionOrder(q, seed).map((i) => q.options[i]),
-    };
-  });
+  return ids.map((id) => getPublicQuestion(id, seed));
 }
 
 // Five fixed sample questions anyone can try without signing in. They come

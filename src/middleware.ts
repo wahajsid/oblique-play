@@ -1,10 +1,27 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { allow, clientIp } from "@/lib/rate-limit";
 import { authEnabled, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/config";
+
+// Request limits for each visitor address. They are generous on purpose: a
+// whole office can share one address, and a 10-question round makes about
+// 20 requests. They only stop floods.
+//   - anything that sends data (answers, reports, forms): 300 a minute
+//   - the sign-in page's form, which sends emails: 30 every 10 minutes
+function overLimit(request: NextRequest): boolean {
+  if (request.method !== "POST") return false;
+  const ip = clientIp(request.headers);
+  if (!ip) return false;
+  if (!allow(`post:${ip}`, 300, 60_000)) return true;
+  return request.nextUrl.pathname === "/signin" && !allow(`signin:${ip}`, 30, 10 * 60_000);
+}
 
 // Keeps the player's sign-in fresh: on each page request it refreshes the
 // session token if needed and writes the new cookie back.
 export async function middleware(request: NextRequest) {
+  if (overLimit(request)) {
+    return NextResponse.json({ error: "Too many requests. Please wait a minute and try again." }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   let response = NextResponse.next({ request });
   if (!authEnabled) return rememberSource(request, response);
 

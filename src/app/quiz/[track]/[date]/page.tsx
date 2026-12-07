@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { QuizGame } from "@/components/quiz/QuizGame";
 import { challengeInfoFor } from "@/lib/challenges";
 import { getProfile } from "@/lib/players";
-import { getDailySet, getPlayIds, getPublicQuestions, hasDrafts, isPlayTrack, TRACKS } from "@/lib/quiz/content";
+import { getDailySet, getPlayIds, getPublicQuestions, hasDrafts, isPlayTrack, QUIZ_FORMAT, TRACKS } from "@/lib/quiz/content";
 import { longDate, uaeToday } from "@/lib/quiz/dates";
 import { getScoredState, isMixedUnlocked } from "@/lib/quiz/record";
 import { authEnabled } from "@/lib/supabase/config";
@@ -24,7 +24,11 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
   const [player, serverScored, profile] = await Promise.all([getSignedInPlayer(), getScoredState(track, date), getProfile()]);
   const challenge = await challengeInfoFor(c, player?.id ?? null, { kind: "quiz", track, date });
 
-  // Only the answer-free version of each question is sent to the browser.
+  // With sign-in on, no question is sent with the page, to anyone: the game
+  // fetches each one, in order, from /api/quiz/shown, which starts its clock
+  // first. Only with sign-in off (local development, no scores) do the
+  // answer-free questions come with the page.
+  const { foundation, intermediate, advanced } = QUIZ_FORMAT.mix;
   return (
     <QuizGame
       key={`${track}:${date}`}
@@ -32,7 +36,9 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
       trackTitle={TRACKS[track].title}
       date={date}
       isToday={date === uaeToday()}
-      questions={getPublicQuestions(ids, player?.id)}
+      total={ids.length}
+      mix={`${foundation} foundation, ${intermediate} intermediate and ${advanced} advanced`}
+      preloaded={authEnabled ? null : getPublicQuestions(ids)}
       needsSignIn={authEnabled && !player}
       signedIn={!!player}
       draft={hasDrafts(ids)}

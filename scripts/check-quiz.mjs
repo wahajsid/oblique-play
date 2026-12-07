@@ -22,8 +22,10 @@ const quizDir = join(root, "src/content/quiz");
 const TRACKS = ["ct", "vat"];
 const DIFFICULTIES = ["foundation", "intermediate", "advanced"];
 const FORMATS = ["mcq", "true_false", "scenario", "spot_issue"];
-export const DAILY_MIX = { foundation: 5, intermediate: 10, advanced: 5 };
-export const NO_REPEAT_DAYS = 14;
+// The size and mix of a day's round: src/content/quiz/format.json.
+const format = JSON.parse(readFileSync(join(quizDir, "format.json"), "utf8"));
+export const DAILY_MIX = format.mix;
+export const NO_REPEAT_DAYS = format.noRepeatDays;
 
 const topics = JSON.parse(readFileSync(join(quizDir, "topics.json"), "utf8"));
 const files = readdirSync(join(quizDir, "questions")).filter((f) => f.endsWith(".json")).sort();
@@ -151,7 +153,7 @@ if (existsSync(schedulePath)) {
       }
       if (new Set(ids).size !== ids.length) fail(`${day.date} ${track}`, "a question appears twice");
       if (DIFFICULTIES.some((d) => mix[d] !== DAILY_MIX[d])) {
-        fail(`${day.date} ${track}`, `mix is ${mix.foundation}/${mix.intermediate}/${mix.advanced}, needs 5/10/5`);
+        fail(`${day.date} ${track}`, `mix is ${mix.foundation}/${mix.intermediate}/${mix.advanced}, needs ${DAILY_MIX.foundation}/${DAILY_MIX.intermediate}/${DAILY_MIX.advanced}`);
       }
     }
   }

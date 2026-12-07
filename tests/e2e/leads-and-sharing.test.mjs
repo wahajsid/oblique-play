@@ -16,6 +16,7 @@ const sql = (q) => execSync(`psql ${DB_URL} -Atc ${JSON.stringify(q)}`).toString
 const Q = join(ROOT, "src/content/quiz");
 const qs = new Map(readdirSync(`${Q}/questions`).filter((x) => x.endsWith(".json") && !x.includes("batch-05")).flatMap((f) => JSON.parse(readFileSync(`${Q}/questions/${f}`, "utf8")).map((q) => [q.id, q])));
 const date = JSON.parse(readFileSync(`${Q}/schedule.json`, "utf8"))[0].date;
+const N = JSON.parse(readFileSync(`${Q}/schedule.json`, "utf8"))[0].ct.length; // questions in a round
 async function code(to) { for (let i = 0; i < 30; i++) { const list = await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent("to:" + to)}`)).json(); if (list.messages?.length) { const m = await (await fetch(`${MAIL}/api/v1/message/${list.messages[0].ID}`)).json(); return m.HTML.match(/letter-spacing:8px;color:#141428;">(\d{6})</)[1]; } await new Promise((r) => setTimeout(r, 500)); } }
 const tag = Date.now().toString(36).slice(-4).toUpperCase().replace(/[^A-Z0-9]/g, "X");
 const CERT = `Cert${tag}`, STRK = `Strk${tag}`;
@@ -33,7 +34,7 @@ async function player(name) {
 async function playUi(P, track, wrong) {
   await P.p.goto(`${base}/quiz/${track}/${date}`);
   await P.p.getByRole("button", { name: /Start quiz|Carry on|Start practice/ }).click();
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < N; i++) {
     await P.p.getByRole("button", { name: "Check answer" }).waitFor();
     const prompt = (await P.p.locator("main h1").innerText()).trim();
     const scen = (await P.p.locator("main .bg-paper").count()) ? (await P.p.locator("main .bg-paper").first().innerText()).trim() : "";
@@ -42,7 +43,7 @@ async function playUi(P, track, wrong) {
     const want = q.options[wrong(q, i) ? (q.answerIndex + 1) % q.options.length : q.answerIndex].replace(/\s+/g, " ").trim();
     await P.p.getByRole("radio").nth(shown.findIndex((s) => s === want)).click();
     await P.p.getByRole("button", { name: "Check answer" }).click();
-    await P.p.getByRole("button", { name: i === 19 ? "See results" : "Next question" }).click();
+    await P.p.getByRole("button", { name: i === N - 1 ? "See results" : "Next question" }).click();
   }
   await P.p.getByText("By topic").waitFor();
 }
@@ -80,11 +81,11 @@ await A.p.getByTestId("copy-result").click();
 const pasted = await A.p.evaluate(() => navigator.clipboard.readText());
 const lines = pasted.split("\n");
 console.log(pasted.split("\n").map((l) => "   | " + l).join("\n"));
-const squares = [...(lines[2] + lines[3])];
+const squares = [...lines[2]];
 const dayLabel = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-ok(lines[0] === `UAE Corporate Tax quiz · ${dayLabel}` && lines[1].startsWith(`${20 - n}/20 in `), "pasteable result: title and score lines");
-ok(squares.length === 20 && squares.filter((c) => c === "🟩").length === 20 - n && squares.filter((c) => c === "⬜").length === n, `20 squares, ${20 - n} green and ${n} white, no answers given away`);
-ok(lines[4] === new URL(base).host, "ends with the game's address");
+ok(lines[0] === `UAE Corporate Tax quiz · ${dayLabel}` && lines[1].startsWith(`${N - n}/${N} in `), "pasteable result: title and score lines");
+ok(squares.length === N && squares.filter((c) => c === "🟩").length === N - n && squares.filter((c) => c === "⬜").length === n, `${N} squares, ${N - n} green and ${n} white, no answers given away`);
+ok(lines[3] === new URL(base).host, "ends with the game's address");
 ok(await A.p.getByText("Copied. Paste it anywhere").isVisible(), "the button confirms the copy");
 
 // A student sees no sales offer

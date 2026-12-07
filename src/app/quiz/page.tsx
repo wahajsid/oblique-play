@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrackPicker } from "@/components/quiz/TrackPicker";
+import { LAUNCH_DATE } from "@/lib/launch";
 import { getDailySet, TRACKS } from "@/lib/quiz/content";
 import { longDate, uaeToday } from "@/lib/quiz/dates";
 import { PRIZE_GIFTS, prizesRunning } from "@/lib/prizes";
@@ -34,7 +35,7 @@ export default async function QuizHome() {
         <p className="text-sm font-semibold tracking-wide text-accent uppercase">{longDate(today)}</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Daily quiz</h1>
         <p className="mt-1 text-sm text-muted">
-          A fresh set of 20 every day at midnight UAE time. Everyone gets the same questions, so scores are fair to compare.
+          Ten Corporate Tax and ten VAT questions, fresh every day at midnight UAE time. Everyone gets the same questions, so scores are fair to compare.
         </p>
         {prizesRunning() && (
           <Link href="/prizes" className="mt-4 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 py-3 text-sm">
@@ -56,7 +57,9 @@ export default async function QuizHome() {
           <TrackPicker today={today} tracks={tracks} />
         ) : (
           <p className="mt-6 rounded-2xl border border-dashed border-line p-4 text-sm text-muted">
-            Today&apos;s set isn&apos;t ready yet. Please check back soon.
+            {today < LAUNCH_DATE
+              ? `The first quiz arrives on ${longDate(LAUNCH_DATE)}. Until then, try the sample questions or a document shift.`
+              : "Today's set isn't ready yet. Please check back soon."}
           </p>
         )}
       </main>

@@ -8,7 +8,7 @@
 
 ```
  obliqueconsult.com                         play.obliqueconsult.com
- (Framer, unchanged)                        (the game: Next.js on Vercel,
+ (Framer, unchanged)                        (the game: Next.js on Railway,
                                              code in GitHub wahajsid/oblique-play)
  ┌──────────────────────────┐   links       ┌───────────────────────────────┐
  │ Menu: "Tax Game"         │ ────────────▶ │ /                 home        │
@@ -28,10 +28,10 @@
 
 Done when the game is first deployed. Skip if https://play.obliqueconsult.com already opens the game.
 
-1. **Vercel:** in the game's project, go to Settings, then Domains, and add `play.obliqueconsult.com`. Vercel shows a `CNAME` record, usually `cname.vercel-dns.com`.
-2. **Hover:** for obliqueconsult.com, add that record: type `CNAME`, host `play`, value as Vercel shows.
+1. **Railway:** in the game's project, open the `web` service, then Settings, then Networking, and add the custom domain `play.obliqueconsult.com`. Railway shows a `CNAME` record (a `...up.railway.app` address).
+2. **Hover:** for obliqueconsult.com, add that record: type `CNAME`, host `play`, value as Railway shows.
 3. **Don't touch** the records for `obliqueconsult.com` itself or `www`: those point at Framer, and changing them would take the website down.
-4. Wait for Vercel to show the domain as valid (minutes to an hour). It issues the HTTPS certificate itself.
+4. Wait for Railway to show the domain as valid (minutes to an hour). It issues the HTTPS certificate itself.
 
 ## Step 2. Links (menu, footer, buttons)
 
@@ -63,9 +63,9 @@ In Framer: **Insert, then Embed**. In the Embed's settings choose **URL** (not H
 | On mobile | Same box, full width of the column, height 340. |
 
 What it shows:
-- Before launch (until 1 Dec 2026): "The leaderboard opens on 1 Dec 2026".
+- Before launch (until 15 Dec 2026): "The leaderboard opens on 15 Dec 2026".
 - After launch: the top 5 players this month by Corporate Tax and VAT quiz points, under the name each player chose (their name or a random anonymous name). Oblique staff never appear.
-- In the prize months (December 2026 to February 2027, once prizes are switched on): the prize standings instead, headed "Monthly prizes · Win an iPhone or Galaxy S26".
+- In the prize months (January to March 2027, once prizes are switched on): the prize standings instead, headed "Monthly prizes · Win an iPhone or Galaxy S26".
 - Numbers refresh every 5 minutes. Clicking anywhere opens the game in a new tab.
 
 ### Puzzle box (spot the error)
@@ -76,7 +76,7 @@ What it shows:
 | Size | Width 360 to 600, height **200 to 220** (fixed). Suits a band under the homepage hero, or the VAT service page. |
 | Corner radius | As above: its own 16px corners, Embed background transparent. |
 
-It shows today's date and "Can you spot what's wrong with today's UAE tax document?". Clicking opens the puzzle in a new tab. Before launch it says the first puzzle arrives on 1 Dec 2026.
+It shows today's date and "Can you spot what's wrong with today's UAE tax document?". Clicking opens the puzzle in a new tab. Before launch it says the first puzzle arrives on 15 Dec 2026.
 
 ### Where these boxes may be shown
 
@@ -103,7 +103,7 @@ After publishing the Framer site:
 | --- | --- |
 | A box is blank or shows a "refused to connect" icon | The page showing it isn't on an allowed address (see above). Check the domain, or ask for it to be added. |
 | A game page is blank inside an Embed | Full game pages can't be framed, by design. Use a link instead. Only the two `/embed/...` addresses work as Embeds. |
-| "Opens on 1 Dec 2026" after launch | The game's clock uses UAE time; it switches at midnight UAE time on 1 Dec. If it persists, the game may not be deployed; check https://play.obliqueconsult.com. |
+| "Opens on 15 Dec 2026" after launch | The game's clock uses UAE time; it switches at midnight UAE time on 15 Dec. If it persists, the game may not be deployed; check https://play.obliqueconsult.com. |
 | The leaderboard looks a few minutes old | It refreshes every 5 minutes, on purpose, so the website never slows the game down. |
 | Scrollbars inside a box | The Embed is smaller than the sizes above. Make it taller. |
 | The box text is the wrong colour for the section | Use the light version (`?theme=light`) on white sections and the dark version elsewhere. |
@@ -112,8 +112,7 @@ After publishing the Framer site:
 
 For a shorter address to print or say out loud, such as `puzzle.obliqueconsult.com`, no code is needed:
 
-1. In Vercel, go to the game's project, then Settings, then Domains, and add `puzzle.obliqueconsult.com` set to **Redirect to** `https://play.obliqueconsult.com/spot-the-error`.
-2. In Hover, add the `CNAME` record Vercel shows.
+1. In Hover, add a URL forward (redirect) from `puzzle.obliqueconsult.com` to `https://play.obliqueconsult.com/spot-the-error`.
 
 Use a redirect rather than a second copy of a page, so sign-in, sharing and tracking stay in one place.
 
@@ -122,6 +121,6 @@ Use a redirect rather than a second copy of a page, so sign-in, sharing and trac
 - The boxes are ordinary pages: `src/app/embed/leaderboard/page.tsx` and `src/app/embed/spot-the-error/page.tsx`. Each fills whatever size it's given and has a transparent page background.
 - Which sites may frame them is set in `next.config.ts` (`EMBED_HOSTS`). Every other page sends `frame-ancestors 'none'`.
 - The leaderboard data comes from `getMonthlyTop` in `src/lib/quiz/leaderboard.ts`, cached for 5 minutes with no cookies read, so one database query serves every visitor.
-- Before launch, set `LAUNCH_PREVIEW=true` locally to see the launched versions of the boxes and the puzzle page. Never set it in Vercel.
+- Before launch, set `LAUNCH_PREVIEW=true` locally to see the launched versions of the boxes and the puzzle page. Never set it on the live site.
 - To add another box: create `src/app/embed/<name>/page.tsx` (copy an existing one). The framing rules already cover everything under `/embed/`.
-- Deploying: pushing to `main` on GitHub deploys to Vercel. On Vercel's Hobby plan, only commits whose author is `wahajsid@users.noreply.github.com` deploy (see `docs/SETUP.md`).
+- Deploying: pushing to `main` on GitHub deploys to Railway (`docs/GO-LIVE.md`).

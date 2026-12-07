@@ -1,6 +1,6 @@
 # Monthly prizes: how to run them
 
-For three months (**December 2026, January 2027 and February 2027**) the top 3 players each month win a gift:
+For three months (**January, February and March 2027**) the top 3 players each month win a gift. The game launches on Tue 15 Dec 2026; December is a warm-up with no prize, so the first gifts are decided on 31 January.
 
 | Place | Gift |
 | --- | --- |
@@ -8,23 +8,24 @@ For three months (**December 2026, January 2027 and February 2027**) the top 3 p
 | 2nd | Apple AirPods (standard model) |
 | 3rd | A power bank |
 
-The months and gifts are in `src/content/prizes.json`; the points rules are in `prize_totals()` in `supabase/migrations/20261024000001_prizes.sql`. Keep the two in step. Outside those months the game carries on without prizes: before December the prizes page says when they start; after February it thanks players and shows February's winners.
+The months and gifts are in `src/content/prizes.json`; the points rules are in `prize_totals()`, first written in `supabase/migrations/20261024000001_prizes.sql` and updated in `20261207000001_ten_question_rounds.sql`. Keep the two in step. Outside those months the game carries on without prizes: before January the prizes page says when they start; after March it thanks players and shows March's winners.
 
 ## How points work
 
-- **Quiz points:** 1 per correct answer in each day's scored Corporate Tax and VAT quizzes (a player's first go, on the day). Up to 40 a day. The "Both" quiz reuses the same questions, so it earns nothing; nor do practice rounds or past days.
-- **Referral points:** 10 per friend who signs up through the player's invite link (`/i/<code>`) or a challenge link they shared, and finishes their first scored daily quiz. Up to 10 friends (100 points) a month. A friend counts in the month of that first quiz.
+- **Quiz points:** 1 per correct answer in each day's scored Corporate Tax and VAT quizzes (a player's first go, on the day). A round is 10 questions a track, so that's up to 20 a day. The "Both" quiz reuses the same questions, so it earns nothing; nor do practice rounds or past days.
+- **Referral points:** 5 per friend who signs up through the player's invite link (`/i/<code>`) or a challenge link they shared, and finishes their first scored daily quiz. Up to 10 friends (50 points) a month. A friend counts in the month of that first quiz.
 - Referrals don't count if the friend's email is the referrer's own mailbox (`sara.k+2@gmail.com` is the same as `sarak@gmail.com`), or if that mailbox already had an account.
 - **Ties:** more quiz points, then lower total time. If players are still exactly tied, each gets the gift for the higher place; the script stops and asks a person to record it.
 - **The prize board** only shows players who have entered (ticked the rules box on `/prizes`), aren't excluded, and have at least one scored round that month.
 
-Worked check: December and January have 31 days, so the most quiz points possible is 31 × 40 = 1,240, and the 100-point referral cap is 100 ÷ 1,240 ≈ 8% of that. February 2027 has 28 days: 28 × 40 = 1,120, and 100 ÷ 1,120 ≈ 9%. Knowledge still decides who wins.
+Worked check: January and March have 31 days, so the most quiz points possible is 31 × 20 = 620, and the 50-point referral cap is 50 ÷ 620 ≈ 8% of that. February 2027 has 28 days: 28 × 20 = 560, and 50 ÷ 560 ≈ 9%. Knowledge still decides who wins. (Rounds were 20 questions and a friend was worth 10 points until 7 Dec 2026; both were halved together, so the share is unchanged.)
 
 ## Fair play
 
 The server enforces these (see `src/lib/quiz/record.ts`):
 
 - An answer is shown only after it has been stored against the signed-in player's own attempt. Nobody can look answers up first, with or without an account.
+- Questions are handed out one at a time, in order, and only to a signed-in player's own round. The quiz page itself carries none of them. A question's clock starts on the server the moment it is handed over, so nobody can read the day's questions first and then answer quickly.
 - Today's first attempt on a track is the scored one, and it starts when the first question appears. Until it's finished, no practice round of the same set can be opened.
 - The mixed quiz reuses the day's questions, so it opens only after both scored rounds are finished.
 - Time is measured on the server, from when a question is shown to when its answer arrives.
@@ -32,7 +33,7 @@ The server enforces these (see `src/lib/quiz/record.ts`):
 
 What the server can't stop: a second person, or a second account, reading out the answers. So:
 
-- `npm run prizes:close` shows a "very fast rounds" count for each candidate (18+ out of 20 in under 80 seconds).
+- `npm run prizes:close` shows a "very fast rounds" count for each candidate (9+ out of 10 in under 40 seconds).
 - The rules let Oblique ask a winner to answer a few questions live on a short call before a gift is sent. Do this for any winner with very fast rounds, and ideally for every first place.
 
 ## Cost (rough; check current UAE prices before buying)
@@ -55,15 +56,15 @@ What the server can't stop: a second person, or a second account, reading out th
    ```sql
    update players set prize_excluded = true where email in ('reviewer@gmail.com', 'family@example.com');
    ```
-4. **Turn it on:** in Vercel, set `PRIZES_ENABLED=true` and redeploy. Points and referrals are recorded from launch either way, so turning it on later loses nothing.
+4. **Turn it on:** in Railway (the `web` service, **Variables**), set `PRIZES_ENABLED=true`; it redeploys by itself. Do this before 1 January so the whole first prize month is covered. Points and referrals are recorded from launch either way, so turning it on later loses nothing.
 5. Re-run `npm run hubspot:setup` once, to add the *Oblique Play: entered monthly prizes* property.
 
 ## Each prize month (on the 1st of the next month, or the next working day)
 
-1. **See the standings:** `npm run prizes:close -- 2026-12 --preview`
-2. **Record the winners:** `npm run prizes:close -- 2026-12`. This writes the top 3 to the `prize_awards` table with their gift and status `contacting`, and prints their emails. It refuses to run before the month has ended, or for a month that isn't a prize month.
+1. **See the standings:** `npm run prizes:close -- 2027-01 --preview`
+2. **Record the winners:** `npm run prizes:close -- 2027-01`. This writes the top 3 to the `prize_awards` table with their gift and status `contacting`, and prints their emails. It refuses to run before the month has ended, or for a month that isn't a prize month.
 3. **Email each winner** within 7 days (template below). They have 14 days to reply.
-4. **Live check, if needed:** for a winner with "very fast rounds", or any first place, a 5-minute call with 5 questions from the month's quizzes. Someone who scored 19s and 20s all month will get most of them right.
+4. **Live check, if needed:** for a winner with "very fast rounds", or any first place, a 5-minute call with 5 questions from the month's quizzes. Someone who scored 9s and 10s all month will get most of them right.
 5. **Check eligibility:** full name matches the Emirates ID, aged 18+, UAE resident, not staff, a reviewer or their family. Then, in the Supabase table editor, open `prize_awards` and set `legal_name`, and `status` to `verified`. Delete the ID copy from your email once it's checked.
 6. **Deliver the gift** to the UAE address the winner gave, or arrange collection from the office; aim for within 30 days. For 1st place, ask which phone they want first (iPhone or Galaxy S26). Keep addresses in your email or courier system only, never in the game's database. Set `status` to `delivered`; the date fills in automatically. A photo of the hand-over (with permission) makes a strong LinkedIn post.
 7. **If a winner doesn't reply in 14 days or isn't eligible:** set their `status` to `forfeited` and add a note. Run step 2 again: places move up to the next eligible players, and the new winners are added for you to contact. The script never moves a winner who is already `verified` or `delivered`; if that would be needed, it stops and asks you to sort it out by hand.
