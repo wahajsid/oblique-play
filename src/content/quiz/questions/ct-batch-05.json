@@ -427,7 +427,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: The answer assumes the failure is outside the Article 4(5) exceptions (temporary and promptly fixed, or caused by liquidation). 'For good' in the scenario covers this. No change needed unless you want it stated more plainly."
     }
   },
   {
@@ -836,7 +837,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: AED 225,000 (75% of the member's AED 300,000) is a tempting second reading. Confirm against the Tax Group guide's worked example that the 75% cap is tested on the whole group's taxable income, giving AED 300,000."
     }
   },
   {
@@ -864,7 +866,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: With only two members, the share sale also ends the Tax Group itself. The clawback still applies, but the explanation could say so."
     }
   },
   {
@@ -1216,7 +1219,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The answer relies on the cap being the higher of 30% of EBITDA and AED 12 million (Ministerial Decision No. 126 of 2023). A strict 30%-only reading would give option B (9m deducted, 7m carried forward). Confirm the 'higher of' reading."
     }
   },
   {
@@ -1435,7 +1439,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The answer turns on the company's own brought-forward loss being used before the transferred loss. The scenario doesn't say so. Without that ordering, AED 750,000 (option B) is arguable. Confirm the ordering rule and consider stating it in the scenario."
     }
   },
   {
@@ -1463,7 +1468,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: Confirm the timing rule in Ministerial Decision No. 132 of 2023: the gain is brought in during the tax period of the clawback event (2026), not by reopening 2025."
     }
   },
   {
@@ -1491,7 +1497,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: Article 26(2)(b) only says 'a third Person' holds at least 75% of both. Confirm that a foreign owner who isn't a Taxable Person counts, and cite the guidance that says so."
     }
   },
   {
@@ -2115,7 +2122,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:ct-batch-05"
+      "source": "oblique:ct-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: Article 49 (refunds) was reportedly amended in late 2025 to add refunds of certain unused tax credits. Option D is still the only correct option, but check whether the explanation needs updating."
     }
   },
   {

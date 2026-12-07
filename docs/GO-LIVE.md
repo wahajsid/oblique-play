@@ -113,7 +113,7 @@ Prizes stay hidden until all of this is done.
 | --- | --- |
 | Every push to `main` | Railway rebuilds both the live game and the test copy. GitHub runs all the checks first; look for the green tick. |
 | A push adds a file to `supabase/migrations/` | Run that file in the SQL Editor of the live project and the test project. |
-| By mid January | The question schedule ends on 31 Jan 2027. Approve the 160 draft questions (`docs/CONTENT-REVIEW.md`), then run `npm run quiz:schedule -- --days 28` and push. If nobody does, the game replays earlier days instead of stopping. |
+| By mid January | The question schedule ends on 31 Jan 2027. Approve the 160 draft questions: send `review/oblique-play-review-ct.xlsx` to Ashta and Pranay and `review/oblique-play-review-vat.xlsx` to Aidarous and Arslan, ask them to filter the Status column to "draft", then run `npm run review:import -- <returned file>` for each, `npm run quiz:schedule -- --days 28`, and push. A second blind check on 7 Dec 2026 agreed with the answer key on all 160; its 16 side points are in the "Notes for reviewer" column. Nine older questions are on hold and need a reviewer's fix before they can be used. If nobody does, the game replays earlier days instead of stopping. |
 | 1st of each month from February | Close the prize month: `docs/PRIZES.md`. |
 | Weekly | `npm run reports` for problems players reported; `npm run weekly:email` for the most-missed questions. |
 

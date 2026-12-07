@@ -826,7 +826,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The checker couldn't name the article that fixes the date of a deemed supply on deregistration. Confirm that Article 26(3) is the right reference."
     }
   },
   {
@@ -1182,7 +1183,7 @@
       "reviewer": null,
       "reviewedOn": null,
       "source": "oblique:vat-batch-05",
-      "reviewNotes": "The 14-days-after-month-end limit is in Exec. Reg. Art. 59(13)(b) as now in force. Confirm the date this limit first applied, in case appliesFrom should be later than 1 January 2018."
+      "reviewNotes": "The 14-days-after-month-end limit is in Exec. Reg. Art. 59(13)(b) as now in force. Confirm the date this limit first applied, in case appliesFrom should be later than 1 January 2018. | VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: The supply month is March 2027. If mandatory e-invoicing applies to this supplier by then, the summary invoice rule may differ. Consider moving the month to before e-invoicing starts, or confirm the 14-day rule still holds."
     }
   },
   {
@@ -1322,7 +1323,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: The 'refreshments at a client meeting' line is right only under the tax authority's entertainment clarification, not the plain wording of Exec. Reg. Art. 53, so a strict reader could argue it is also an error. The saloon car line is still the clear error. Consider citing the clarification in the explanation."
     }
   },
   {
@@ -1460,7 +1462,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The 20-business-day period is right. Confirm that Exec. Reg. Art. 15(3) is the article that applies it to a member leaving a tax group."
     }
   },
   {
@@ -1541,7 +1544,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The rule is right. Confirm the reference, Exec. Reg. Art. 12(1)(d)."
     }
   },
   {
@@ -1812,7 +1816,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: Confirm the legal basis for zero-rating taking priority over exemption (Exec. Reg. Art. 42(7), or the tax authority's financial services guide)."
     }
   },
   {
@@ -1977,7 +1982,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, high confidence) noted: Confirm the exact required wording in option C, 'Tax Invoice raised by buyer'. E-invoicing rules may change how buyer-issued invoices work from 2027."
     }
   },
   {
@@ -2058,7 +2064,8 @@
       "status": "draft",
       "reviewer": null,
       "reviewedOn": null,
-      "source": "oblique:vat-batch-05"
+      "source": "oblique:vat-batch-05",
+      "reviewNotes": "VERIFIER (second blind check, 7 Dec 2026, agreed with the answer, medium confidence) noted: The answer turns on Exec. Reg. Art. 29(1)(b) letting the profit margin scheme apply to goods whose input tax was blocked under Art. 53. Confirm the article's current wording, including after Cabinet Decision No. 149 of 2026. If it reads differently, option B becomes the answer."
     }
   },
   {
