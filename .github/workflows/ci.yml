@@ -45,9 +45,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pinned to the version in package.json. "latest" has to ask GitHub
+      # which release is newest, and that lookup can be refused when busy.
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.121.0
       - name: Start local Supabase (database, sign-in and a test inbox)
         run: supabase start -x studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,postgres-meta,supavisor
       - name: Point the app at it
