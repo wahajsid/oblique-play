@@ -2,7 +2,7 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata = { title: "Terms · by Oblique" };
 
-// DRAFT: to be reviewed by Oblique before launch.
+// Approved by the owner on 7 December 2026 (see LEGAL_APPROVED).
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of use" updated="19 October 2026">

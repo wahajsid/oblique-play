@@ -2,11 +2,12 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata = { title: "Privacy notice · by Oblique" };
 
-// DRAFT: to be reviewed by Oblique against the UAE Personal Data Protection
-// Law (Federal Decree-Law No. 45 of 2021) before launch.
+// Approved by the owner on 7 December 2026 (see LEGAL_APPROVED). The law it
+// answers to is the UAE Personal Data Protection Law (Federal Decree-Law No. 45
+// of 2021). Keep the list of services below in step with what the game uses.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy notice" updated="19 October 2026">
+    <LegalPage title="Privacy notice" updated="7 December 2026">
       <p>
         This game is run by Oblique Consult (&quot;Oblique&quot;, &quot;we&quot;). This notice explains what we collect
         when you play, why, and the choices you have.
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
 
       <h2>Who processes it for us</h2>
       <p>
-        Supabase (database and sign-in), Vercel (hosting), Resend (sign-in emails), HubSpot (customer records),
+        Supabase (database and sign-in), Railway (hosting), Resend (sign-in emails), HubSpot (customer records),
         PostHog (usage analytics) and Calendly (booking a diagnostic, if you choose to). They process data only on our instructions. Some of these services store data
         outside the UAE.
       </p>

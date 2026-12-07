@@ -17,7 +17,8 @@ Steps 1 to 4 are done. `https://play.obliqueconsult.com` works, with a valid sec
 | Railway project `oblique-play`, service `web` | Created from `main`, with the four variables. Healthy at `https://web-production-fe902dac.up.railway.app`. |
 | `play.obliqueconsult.com` | Live. The two Hover records below are in place and must stay. |
 | Tax tools link | On: `NEXT_PUBLIC_TAX_TOOLS_URL=https://tax.obliqueconsult.com`. |
-| Prizes, legal pages | Not switched on yet: steps 6 and 7. The privacy notice and terms still show "Draft for review". |
+| Privacy notice and terms | Approved by Wahaj on 7 December 2026. The "Draft for review" banner is off. The privacy notice now names Railway as the host. |
+| Prizes | Not switched on yet: step 6. |
 
 Hover, domain `obliqueconsult.com`, DNS tab:
 
@@ -97,7 +98,7 @@ Prizes stay hidden until all of this is done.
 
 1. **Legal check.** Ask a UAE lawyer, or the Department of Economy and Tourism, whether a free, skill-based prize competition needs a permit in Oblique's emirate.
 2. **Fill in the rules** at `src/app/prizes/rules/page.tsx`: Oblique's full legal name, licence number and emirate, the permit number if one is needed, and the power bank's brand and capacity. These are marked with square brackets.
-3. **Approve the privacy notice and terms.** When they are approved, change `LEGAL_APPROVED` to `true` in `src/components/LegalPage.tsx`. Until then both pages carry a "Draft for review" banner, which should not be on a live site for long.
+3. **Approve the privacy notice and terms.** Done on 7 December 2026. For the record: when they are approved, change `LEGAL_APPROVED` to `true` in `src/components/LegalPage.tsx`. Until then both pages carry a "Draft for review" banner, which should not be on a live site for long.
 4. **Exclude reviewers** who play with a personal email address (`docs/PRIZES.md`, step 3). Addresses at `@obliqueconsult.com` are excluded automatically.
 5. In Railway, set `PRIZES_ENABLED=true`.
 

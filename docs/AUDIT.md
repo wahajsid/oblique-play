@@ -78,7 +78,7 @@ Until 1.1 to 1.3 are fixed, do not switch prizes on. The game itself can launch 
 | 2.4 | **No custom error or "not found" pages.** A broken link shows Next.js's bare "404" page; a server error shows a blank technical page. | Looks broken, and strands the player. | Branded error and not-found pages with a way back to the game. | 2 hours |
 | 2.5 | Every page is rebuilt for every visitor (nothing is cached), and the prizes page takes about 1.5 seconds on the server. | Fine at hundreds of players; slow and costly at thousands, exactly when a post takes off. | Cache the pages that are the same for everyone (rules, legal, hubs) and the prize standings for a minute. | 1 day |
 | 2.6 | The prize points calculation re-reads every player's attempts on each view. | Same as above: fine now, slow later. | Add two indexes now; move to a stored monthly summary if players pass a few thousand. | 2 hours now |
-| 2.7 | Privacy notice and terms still show "Draft for review". | Visible to every visitor. | Approve them, then flip one setting. | Your review |
+| 2.7 | Privacy notice and terms still show "Draft for review". | Visible to every visitor. | Done 7 December 2026: approved by Wahaj, banner off. | Done |
 | 2.8 | Deleting an account means emailing Oblique. | Acceptable legally if handled promptly, but a "delete my account" button is cleaner. | Self-service delete in the profile. | Half a day |
 | 2.9 | The results screen shows "Day streak 0" for a moment before the real number arrives. | Verified on the test copy: 0, then 1 a few seconds later. The wrong number at the proudest moment. | Show a dash until the number loads. | 30 minutes |
 | 2.10 | Leftover starter files in `public/` (default icons). | Clutter. | Delete. | 5 minutes |

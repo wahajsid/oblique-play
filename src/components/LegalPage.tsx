@@ -1,9 +1,11 @@
 import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-// Set to true once Oblique has reviewed and approved the privacy notice and
-// terms. Until then, both pages say they're drafts.
-export const LEGAL_APPROVED = false;
+// True once Oblique has reviewed and approved the privacy notice and terms.
+// While false, both pages say they're drafts.
+// Approved by the owner on 7 December 2026. Set it back to false if either
+// page is rewritten and needs a fresh review.
+export const LEGAL_APPROVED = true;
 
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
   return (
