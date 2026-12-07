@@ -24,12 +24,9 @@ Changing a variable redeploys the service (about 4 minutes).
 
 ## Sign-in emails
 
-The test project uses Supabase's built-in email, which **only sends to people on the Supabase organisation's team** and only a few emails an hour. To let other testers sign in, set up custom SMTP (2 minutes):
+Set up on 7 December 2026: the test project sends sign-in codes through Resend from `play-test@obliqueintel.com`, up to 100 an hour, so any tester can sign in. Tested with an outside address.
 
-1. Supabase dashboard, project **oblique-play-test**, then **Authentication**, **Emails**, **SMTP Settings**: turn on custom SMTP.
-2. Host `smtp.resend.com`, port `465`, username `resend`, password: a Resend API key.
-3. Sender: an address on a domain verified in Resend (today that's obliqueintel.com, e.g. `play-test@obliqueintel.com`), name `Oblique`.
-4. **Authentication**, **Rate limits**: raise emails per hour (e.g. 100).
+To change it: Supabase dashboard, project **oblique-play-test**, **Authentication**, **Emails**, **SMTP Settings**.
 
 ## Updating it with new code
 
@@ -37,7 +34,7 @@ The Railway service is connected to the GitHub repo `wahajsid/oblique-play`, bra
 
 The live game is a second Railway service on the same repo and branch (`docs/GO-LIVE.md`), so one push updates both.
 
-**New database changes don't apply themselves.** When a push adds a file to `supabase/migrations/`, run that file in the test project's SQL Editor (and the live project's). The latest is `20261207000001_ten_question_rounds.sql`. If a build fails with a download error (for example a 504 fetching a build tool), it's on Railway's side: press **Redeploy** on that deployment.
+**New database changes don't apply themselves.** When a push adds a file to `supabase/migrations/`, run that file in the test project's SQL Editor (and the live project's). The latest is `20261207000001_ten_question_rounds.sql`, run on the test project on 7 December 2026. If a build fails with a download error (for example a 504 fetching a build tool), it's on Railway's side: press **Redeploy** on that deployment.
 
 ## When testing is done
 

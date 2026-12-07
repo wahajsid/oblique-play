@@ -6,6 +6,29 @@ The code is ready. What is left can only be done by someone signed in to Oblique
 
 The test copy at `web-production-ba5a5.up.railway.app` stays as it is. The live game is a second service with its own database, so test players never mix with real ones.
 
+## Where this stands (7 December 2026)
+
+Steps 1, 2 and 3 are done. Only the Hover records in step 4 are left before the address works.
+
+| Piece | State |
+| --- | --- |
+| Supabase project `oblique-play` (ref `inuejzgnxoifavzsitbd`, Mumbai) | Created. All 10 database files run. Sign-in settings and the email template match the test copy. |
+| Sign-in emails | Sent through Resend from `play@obliqueintel.com`, 500 an hour. Tested: a code reached an outside address. The sender moves to `@obliqueconsult.com` later, when that domain is verified in Resend. |
+| Railway project `oblique-play`, service `web` | Created from `main`, with the four variables. Healthy at `https://web-production-fe902dac.up.railway.app`. |
+| `play.obliqueconsult.com` | Added in Railway. Waiting for the two Hover records below. |
+| Prizes, legal pages, tax tools link | Not switched on yet: steps 6 and 7. |
+
+Hover, domain `obliqueconsult.com`, DNS tab:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| CNAME | `play` | `eajahjab.up.railway.app` |
+| TXT | `_railway-verify.play` | `railway-verify=3e1510cd82c8d9070449b7a7fc053cb223d30361534af23e3ae3dadd4ca9c267` |
+
+The database password was generated and not kept. If it is ever needed, reset it in Supabase under Project Settings, Database.
+
+The steps below are kept as the record of how it was set up, and for rebuilding it.
+
 ## What you end up with
 
 | Piece | Where | Cost (rough) |
