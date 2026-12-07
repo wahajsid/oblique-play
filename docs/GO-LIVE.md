@@ -8,15 +8,16 @@ The test copy at `web-production-ba5a5.up.railway.app` stays as it is. The live 
 
 ## Where this stands (7 December 2026)
 
-Steps 1, 2 and 3 are done. Only the Hover records in step 4 are left before the address works.
+Steps 1 to 4 are done. `https://play.obliqueconsult.com` works, with a valid security certificate. The first quiz opens by itself on 15 December 2026.
 
 | Piece | State |
 | --- | --- |
 | Supabase project `oblique-play` (ref `inuejzgnxoifavzsitbd`, Mumbai) | Created. All 10 database files run. Sign-in settings and the email template match the test copy. |
 | Sign-in emails | Sent through Resend from `play@obliqueintel.com`, 500 an hour. Tested: a code reached an outside address. The sender moves to `@obliqueconsult.com` later, when that domain is verified in Resend. |
 | Railway project `oblique-play`, service `web` | Created from `main`, with the four variables. Healthy at `https://web-production-fe902dac.up.railway.app`. |
-| `play.obliqueconsult.com` | Added in Railway. Waiting for the two Hover records below. |
-| Prizes, legal pages, tax tools link | Not switched on yet: steps 6 and 7. |
+| `play.obliqueconsult.com` | Live. The two Hover records below are in place and must stay. |
+| Tax tools link | On: `NEXT_PUBLIC_TAX_TOOLS_URL=https://tax.obliqueconsult.com`. |
+| Prizes, legal pages | Not switched on yet: steps 6 and 7. The privacy notice and terms still show "Draft for review". |
 
 Hover, domain `obliqueconsult.com`, DNS tab:
 
