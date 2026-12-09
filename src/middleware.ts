@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { aiSourceFromReferer } from "@/lib/ai-source";
 import { allow, clientIp } from "@/lib/rate-limit";
 import { authEnabled, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/config";
 
@@ -42,11 +43,13 @@ export async function middleware(request: NextRequest) {
 
 // Keeps the first ?utm_source= of a visit (e.g. "website" or "linkedin")
 // for 30 days, so the sign-in page can record where a new player came from
-// even after they've clicked around.
+// even after they've clicked around. A visitor sent by an AI assistant has
+// no utm_source, so the assistant's name (e.g. "ai-chatgpt") is kept instead.
 function rememberSource(request: NextRequest, response: NextResponse) {
   const utm = request.nextUrl.searchParams.get("utm_source")?.replace(/[^\w.-]/g, "").slice(0, 40);
-  if (utm && !request.cookies.has("ob_src")) {
-    response.cookies.set("ob_src", utm, {
+  const source = utm || aiSourceFromReferer(request.headers.get("referer"));
+  if (source && !request.cookies.has("ob_src")) {
+    response.cookies.set("ob_src", source, {
       maxAge: 60 * 60 * 24 * 30,
       httpOnly: true,
       sameSite: "lax",
